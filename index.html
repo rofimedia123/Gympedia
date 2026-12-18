@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GYMPEDIA — Panduan Gerakan Gym untuk Pemula</title>
+<meta name="description" content="Belajar 80 gerakan gym untuk 10 grup otot: bahu, punggung, dada, perut, kaki, bisep, trisep, bokong, lengan bawah, dan betis. Lengkap dengan animasi dan panduan." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ RESET & TOKENS ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07080a;
+  --bg-soft:#0b0d10;
+  --panel:#0f1115;
+  --panel-2:#14171c;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.14);
+  --text:#f2f4f6;
+  --muted:#98a1ab;
+  --muted-2:#8b939d;
+  --lime:#d8ff3e;
+  --lime-soft:rgba(216,255,62,.12);
+  --lime-glow:rgba(216,255,62,.28);
+  --radius:22px;
+  --nav-h:72px;
+  --font-display:'Space Grotesk','Inter','Segoe UI',system-ui,sans-serif;
+  --font-body:'Inter','Segoe UI',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(1100px 750px at 88% -12%,rgba(216,255,62,.10),transparent 62%),
+    radial-gradient(900px 700px at -8% 18%,rgba(94,234,212,.055),transparent 60%),
+    radial-gradient(900px 800px at 60% 110%,rgba(167,139,250,.07),transparent 65%);
+}
+body.modal-open .nav,body.modal-open .mobile-menu{opacity:0;pointer-events:none}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 20%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 20%,transparent 78%);
+}
+::selection{background:var(--lime);color:#000}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+img,svg{display:block}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,calc(100% - 48px));margin-inline:auto}
+.hidden{display:none !important}
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#08090b}
+::-webkit-scrollbar-thumb{background:#24282e;border-radius:99px;border:2px solid #08090b}
+::-webkit-scrollbar-thumb:hover{background:#343a42}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:80;height:var(--nav-h);
+  display:flex;align-items:center;
+  transition:background .35s var(--ease),border-color .35s,backdrop-filter .35s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{background:rgba(7,8,10,.82);backdrop-filter:blur(18px);border-bottom-color:var(--line)}
+.nav-inner{display:flex;align-items:center;gap:28px;width:min(1240px,calc(100% - 48px));margin-inline:auto}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;font-size:19px;flex-shrink:0}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--lime);display:grid;place-items:center;color:#000;box-shadow:0 0 24px rgba(216,255,62,.25)}
+.brand-mark svg{width:19px;height:19px}
+.brand span b{color:var(--lime)}
+.nav-links{display:flex;align-items:center;gap:6px;margin-left:auto}
+.nav-link{padding:9px 14px;border-radius:10px;font-size:14px;font-weight:500;color:var(--muted);transition:color .2s,background .2s;white-space:nowrap}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-search{
+  display:flex;align-items:center;gap:9px;height:40px;padding:0 13px;min-width:210px;
+  border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.03);
+  color:var(--muted-2);font-size:13.5px;transition:border-color .2s,background .2s;
+}
+.nav-search:focus-within{border-color:rgba(216,255,62,.45);background:rgba(255,255,255,.05)}
+.nav-search svg{width:15px;height:15px;flex-shrink:0}
+.nav-search input{background:none;border:none;outline:none;color:var(--text);width:100%;font:inherit;font-size:13.5px}
+.nav-search input::placeholder{color:var(--muted-2)}
+.nav-search kbd{margin-left:auto;font-family:var(--font-body);font-size:10px;padding:2px 6px;border-radius:5px;border:1px solid var(--line);color:var(--muted-2)}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:11px;
+  background:var(--lime);color:#080a00;font-weight:700;font-size:13.5px;letter-spacing:-.01em;
+  transition:transform .2s var(--ease),box-shadow .2s;white-space:nowrap;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(216,255,62,.22)}
+.nav-cta svg{width:14px;height:14px}
+.menu-btn{display:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);align-items:center;justify-content:center}
+.menu-btn svg{width:20px;height:20px}
+.search-pop{
+  position:fixed;top:calc(var(--nav-h) + 10px);right:max(24px,calc((100vw - 1240px)/2));width:min(420px,calc(100vw - 32px));
+  background:#101216;border:1px solid var(--line-strong);border-radius:16px;padding:8px;z-index:90;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);display:none;
+}
+.search-pop.open{display:block;animation:popIn .2s var(--ease)}
+.search-pop .empty{padding:18px 14px;color:var(--muted);font-size:13.5px}
+.search-item{display:flex;align-items:center;gap:12px;padding:10px 11px;border-radius:10px;cursor:pointer;transition:background .15s}
+.search-item:hover{background:rgba(255,255,255,.055)}
+.search-item .dot{width:8px;height:8px;border-radius:99px;flex-shrink:0}
+.search-item .si-name{font-size:13.5px;font-weight:600}
+.search-item .si-meta{font-size:11.5px;color:var(--muted);margin-top:1px}
+.search-item .si-go{margin-left:auto;color:var(--muted-2);font-size:16px}
+.search-item .si-go svg{width:14px;height:14px}
+.mobile-menu{
+  position:fixed;top:var(--nav-h);left:0;right:0;z-index:79;display:none;flex-direction:column;gap:4px;
+  padding:14px 16px 20px;background:rgba(8,9,11,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);
+}
+.mobile-menu.open{display:flex;animation:popIn .22s var(--ease)}
+.mobile-menu a{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:10px;font-size:14px;font-weight:600;color:var(--text)}
+.mobile-menu a:hover{background:rgba(255,255,255,.05)}
+.mobile-menu a svg{width:15px;height:15px;color:var(--lime)}
+
+/* ============ HERO ============ */
+.hero{padding:calc(var(--nav-h) + 64px) 0 56px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 7px;border-radius:99px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+}
+.eyebrow .pulse{width:20px;height:20px;border-radius:99px;background:var(--lime-soft);display:grid;place-items:center}
+.eyebrow .pulse::after{content:"";width:6px;height:6px;border-radius:99px;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:pulse 2s infinite}
+.hero h1{
+  font-family:var(--font-display);font-size:clamp(44px,5.4vw,76px);line-height:.98;letter-spacing:-.045em;
+  font-weight:700;margin:22px 0 22px;
+}
+.hero h1 em{font-style:normal;color:var(--lime);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:2px;right:2px;bottom:.08em;height:.07em;background:var(--lime);opacity:.35;border-radius:99px}
+.hero p.lead{max-width:520px;color:var(--muted);font-size:16.5px;line-height:1.75}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 24px;border-radius:13px;
+  font-weight:700;font-size:14.5px;letter-spacing:-.01em;transition:transform .22s var(--ease),box-shadow .22s,background .2s,border-color .2s;
+}
+.btn svg{width:16px;height:16px}
+.btn-lime{background:var(--lime);color:#080a00;box-shadow:0 0 0 rgba(216,255,62,0)}
+.btn-lime:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(216,255,62,.2)}
+.btn-ghost{background:rgba(255,255,255,.035);border:1px solid var(--line-strong);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.07);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:0;margin-top:44px;border-top:1px solid var(--line);padding-top:24px;max-width:520px}
+.stat{flex:1;padding-right:22px}
+.stat + .stat{border-left:1px solid var(--line);padding-left:22px}
+.stat b{display:block;font-family:var(--font-display);font-size:26px;letter-spacing:-.03em;line-height:1.1}
+.stat b i{font-style:normal;color:var(--lime)}
+.stat span{font-size:12px;color:var(--muted);letter-spacing:.01em}
+
+/* hero visual */
+.hero-visual{position:relative;display:flex;justify-content:center}
+.hero-card{
+  position:relative;width:min(100%,430px);aspect-ratio:1/1.06;border-radius:30px;overflow:hidden;
+  border:1px solid var(--line-strong);
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(216,255,62,.13),transparent 55%),
+    linear-gradient(165deg,#15181d 0%,#0b0d10 65%);
+  box-shadow:0 40px 100px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.hero-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:38px 38px;
+  mask-image:radial-gradient(circle at 50% 55%,#000,transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 55%,#000,transparent 78%);
+}
+.hero-card .rig-svg{position:absolute;inset:6% 10% 8%;width:80%;height:86%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.hero-card .corner{position:absolute;width:14px;height:14px;border-color:rgba(216,255,62,.45);border-style:solid;border-width:0}
+.hero-card .corner.tl{top:18px;left:18px;border-top-width:1.5px;border-left-width:1.5px;border-top-left-radius:4px}
+.hero-card .corner.tr{top:18px;right:18px;border-top-width:1.5px;border-right-width:1.5px;border-top-right-radius:4px}
+.hero-card .corner.bl{bottom:18px;left:18px;border-bottom-width:1.5px;border-left-width:1.5px;border-bottom-left-radius:4px}
+.hero-card .corner.br{bottom:18px;right:18px;border-bottom-width:1.5px;border-right-width:1.5px;border-bottom-right-radius:4px}
+.hero-tag{
+  position:absolute;left:22px;top:22px;display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:99px;
+  background:rgba(8,10,7,.6);border:1px solid rgba(216,255,62,.25);backdrop-filter:blur(10px);
+  font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);
+}
+.hero-tag .live{width:6px;height:6px;border-radius:99px;background:var(--lime);animation:pulse 1.6s infinite}
+.hero-metric{
+  position:absolute;display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:13px;
+  background:rgba(13,15,19,.78);border:1px solid var(--line-strong);backdrop-filter:blur(14px);
+  box-shadow:0 14px 34px rgba(0,0,0,.35);
+}
+.hero-metric .ic{width:30px;height:30px;border-radius:9px;background:var(--lime-soft);display:grid;place-items:center;color:var(--lime)}
+.hero-metric .ic svg{width:15px;height:15px}
+.hero-metric b{display:block;font-size:12.5px;line-height:1.2}
+.hero-metric span{font-size:10.5px;color:var(--muted)}
+.hero-metric.m1{right:16px;top:21%;animation:float 6s ease-in-out infinite}
+.hero-metric.m2{left:16px;bottom:19%;animation:float 7s ease-in-out infinite .8s}
+.hero-metric.m3{right:16px;bottom:5%;animation:float 8s ease-in-out infinite .4s}
+.hero-ring{position:absolute;width:118%;aspect-ratio:1;border:1px solid rgba(216,255,62,.09);border-radius:50%;pointer-events:none}
+.hero-ring.r2{width:88%;border-color:rgba(255,255,255,.05)}
+
+/* ============ MARQUEE ============ */
+.marquee{border-block:1px solid var(--line);background:rgba(255,255,255,.015);overflow:hidden;margin-top:20px}
+.marquee-track{display:flex;width:max-content;animation:marquee 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-item{display:flex;align-items:center;gap:22px;padding:14px 0;font-family:var(--font-display);font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-2)}
+.marquee-item span{white-space:nowrap}
+.marquee-item i{width:5px;height:5px;border-radius:99px;background:var(--lime);opacity:.6;flex-shrink:0}
+
+/* ============ SECTIONS ============ */
+.section{padding:84px 0;scroll-margin-top:88px}
+#grup-otot,#panduan,#pemula{scroll-margin-top:88px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:38px}
+.section-head .left{max-width:640px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+.kicker::before{content:"";width:22px;height:1.5px;background:var(--lime);opacity:.6}
+.section h2{font-family:var(--font-display);font-size:clamp(30px,3.5vw,44px);line-height:1.06;letter-spacing:-.035em;font-weight:700}
+.section-head p{color:var(--muted);font-size:14.5px;margin-top:14px;max-width:520px}
+.section-head .right{flex-shrink:0;display:flex;gap:10px;align-items:center}
+.chip-count{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12px;color:var(--muted)}
+.chip-count b{color:var(--text)}
+
+/* group grid */
+.groups-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.group-card{
+  position:relative;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;cursor:pointer;
+  background:linear-gradient(170deg,rgba(255,255,255,.045),rgba(255,255,255,.012) 55%,rgba(255,255,255,.02));
+  transition:transform .4s var(--ease),border-color .3s,box-shadow .4s;
+  display:flex;flex-direction:column;min-height:328px;
+}
+.group-card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(90% 70% at 50% 0%,var(--accent-soft),transparent 70%);
+}
+.group-card:hover{transform:translateY(-6px);border-color:var(--accent-line);box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 1px var(--accent-line)}
+.group-card:hover::before{opacity:1}
+.gc-visual{position:relative;height:170px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.05);flex-shrink:0}
+.gc-visual .rig-svg{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:142px;height:163px;transition:transform .5s var(--ease);filter:drop-shadow(0 10px 18px rgba(0,0,0,.3))}
+.group-card:hover .gc-visual .rig-svg{transform:translateX(-50%) scale(1.06)}
+.gc-visual .glow{position:absolute;width:120px;height:120px;border-radius:50%;background:var(--accent);opacity:.14;filter:blur(42px);left:50%;top:34px;transform:translateX(-50%);transition:opacity .4s}
+.group-card:hover .gc-visual .glow{opacity:.28}
+.gc-num{position:absolute;top:14px;left:16px;font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.28)}
+.gc-badge{position:absolute;top:13px;right:14px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+.gc-body{padding:18px 19px 19px;display:flex;flex-direction:column;flex:1;position:relative;z-index:1}
+.gc-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gc-title{font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-.025em}
+.gc-latin{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:2px}
+.gc-desc{font-size:12.8px;color:var(--muted);line-height:1.55;margin-top:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px}
+.gc-count{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted)}
+.gc-count svg{width:13px;height:13px;color:var(--accent)}
+.gc-arrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .25s,color .25s,border-color .25s,transform .3s}
+.gc-arrow svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+.group-card:hover .gc-arrow{background:var(--accent);border-color:var(--accent);color:#080a00;transform:rotate(-8deg)}
+.group-card:hover .gc-arrow svg{transform:rotate(-8deg)}
+
+/* ============ GUIDE ============ */
+.guide-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+.guide-cards{display:grid;gap:14px}
+.guide-card{
+  display:flex;gap:17px;padding:22px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
+  transition:border-color .25s,transform .3s var(--ease);
+}
+.guide-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.guide-card .num{width:40px;height:40px;border-radius:11px;background:var(--lime-soft);border:1px solid rgba(216,255,62,.2);color:var(--lime);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:14px;flex-shrink:0}
+.guide-card h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
+.guide-card p{font-size:13px;color:var(--muted);line-height:1.65}
+.split-panel{
+  border-radius:20px;border:1px solid var(--line);padding:24px;
+  background:
+    radial-gradient(100% 70% at 100% 0%,rgba(216,255,62,.07),transparent 60%),
+    linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+}
+.split-panel h3{font-family:var(--font-display);font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.split-panel h3 svg{width:17px;height:17px;color:var(--lime)}
+.split-panel .sub{font-size:12px;color:var(--muted);margin-top:5px;margin-bottom:18px}
+.split-list{display:flex;flex-direction:column}
+.split-row{display:flex;align-items:center;gap:13px;padding:11px 0;border-top:1px solid rgba(255,255,255,.055)}
+.split-row:first-child{border-top:none}
+.split-day{width:42px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);flex-shrink:0}
+.split-name{font-size:13px;font-weight:600;flex:1}
+.split-tag{font-size:10px;font-weight:700;letter-spacing:.05em;padding:3px 7px;border-radius:5px;background:rgba(255,255,255,.05);color:var(--muted)}
+.split-tag.rest{background:rgba(216,255,62,.09);color:var(--lime)}
+.split-note{margin-top:18px;padding:12px 13px;border-radius:10px;background:rgba(216,255,62,.06);border:1px solid rgba(216,255,62,.15);font-size:11.5px;color:#c8d0a8;line-height:1.55}
+
+/* ============ FOOTER ============ */
+.footer{border-top:1px solid var(--line);padding:44px 0 30px;margin-top:20px}
+.footer-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.footer-brand{max-width:330px}
+.footer-brand p{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.7}
+.footer-cols{display:flex;gap:64px;flex-wrap:wrap}
+.footer-col h4{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-2);margin-bottom:12px;font-weight:700}
+.footer-col a{display:block;font-size:13px;color:var(--muted);padding:4px 0;transition:color .2s}
+.footer-col a:hover{color:var(--lime)}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:38px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.footer-bottom p{font-size:11.5px;color:var(--muted-2)}
+.footer-bottom .disc{max-width:520px;text-align:right}
+
+/* ============ GROUP DETAIL VIEW ============ */
+#groupView{padding-top:calc(var(--nav-h) + 36px);min-height:100vh;animation:viewIn .5s var(--ease)}
+.detail-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px;flex-wrap:wrap}
+.back-btn{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--muted);padding:9px 13px 9px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.025);transition:color .2s,border-color .2s,background .2s}
+.back-btn:hover{color:var(--text);border-color:var(--line-strong);background:rgba(255,255,255,.05)}
+.back-btn svg{width:15px;height:15px}
+.detail-actions{display:flex;gap:9px}
+.detail-hero{
+  position:relative;border-radius:26px;border:1px solid var(--line);overflow:hidden;padding:34px 36px;
+  background:
+    radial-gradient(80% 130% at 92% 0%,var(--accent-soft),transparent 62%),
+    linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+  display:grid;grid-template-columns:1fr 200px;gap:24px;align-items:center;
+}
+.detail-hero .kicker{color:var(--accent)}
+.detail-hero .kicker::before{background:var(--accent)}
+.detail-hero h1{font-family:var(--font-display);font-size:clamp(34px,4.4vw,54px);letter-spacing:-.04em;line-height:1;font-weight:700}
+.detail-hero .latin{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-top:7px}
+.detail-hero p{color:var(--muted);font-size:14px;max-width:590px;margin-top:14px;line-height:1.7}
+.detail-stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.detail-stat b{font-family:var(--font-display);font-size:21px;letter-spacing:-.02em;display:block;line-height:1.1}
+.detail-stat span{font-size:11px;color:var(--muted-2);letter-spacing:.04em;text-transform:uppercase}
+.detail-hero .rig-svg{width:200px;height:230px;justify-self:center;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
+.exercise-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
+.exercise-card{
+  position:relative;display:grid;grid-template-columns:150px 1fr;gap:4px;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(150deg,rgba(255,255,255,.04),rgba(255,255,255,.012));overflow:hidden;cursor:pointer;
+  transition:transform .3s var(--ease),border-color .25s,box-shadow .3s;min-height:168px;
+}
+.exercise-card:hover{transform:translateY(-3px);border-color:var(--accent-line);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.ec-visual{position:relative;display:grid;place-items:center;border-right:1px solid rgba(255,255,255,.05);background:radial-gradient(80% 80% at 50% 30%,var(--accent-soft),transparent 75%)}
+.ec-visual .rig-svg{width:132px;height:152px;transition:transform .4s var(--ease)}
+.exercise-card:hover .ec-visual .rig-svg{transform:scale(1.05)}
+.ec-body{padding:18px 18px 16px 15px;display:flex;flex-direction:column;min-width:0}
+.ec-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ec-index{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--muted-2)}
+.ec-level{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 7px;border-radius:5px;border:1px solid var(--line);color:var(--muted)}
+.ec-level.pemula{color:#9fe870;border-color:rgba(159,232,112,.22);background:rgba(159,232,112,.06)}
+.ec-level.menengah{color:#ffd166;border-color:rgba(255,209,102,.22);background:rgba(255,209,102,.06)}
+.ec-level.mahir{color:#ff8f8f;border-color:rgba(255,143,143,.22);background:rgba(255,143,143,.06)}
+.ec-name{font-family:var(--font-display);font-size:17px;font-weight:600;letter-spacing:-.02em;margin-top:8px;line-height:1.25}
+.ec-desc{font-size:12px;color:var(--muted);line-height:1.55;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ec-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px}
+.ec-sets{font-size:11px;color:var(--muted-2)}
+.ec-sets b{color:var(--text);font-weight:600}
+.ec-open{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--accent)}
+.ec-open svg{width:12px;height:12px;transition:transform .25s}
+.exercise-card:hover .ec-open svg{transform:translateX(3px)}
+
+/* ============ MODAL ============ */
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:24px}
+.modal.open{display:flex}
+.modal-backdrop{position:absolute;inset:0;background:rgba(3,4,6,.72);backdrop-filter:blur(10px);animation:fadeIn .25s}
+.modal-dialog{
+  position:relative;width:min(980px,100%);max-height:calc(100vh - 48px);border-radius:24px;overflow:hidden;
+  border:1px solid var(--line-strong);background:#0c0e12;box-shadow:0 50px 140px rgba(0,0,0,.7);
+  display:grid;grid-template-columns:410px 1fr;animation:modalIn .4s var(--ease);
+}
+.modal-close{
+  position:absolute;top:14px;right:14px;z-index:5;width:38px;height:38px;border-radius:50%;
+  background:rgba(10,12,15,.7);border:1px solid var(--line-strong);backdrop-filter:blur(8px);
+  display:grid;place-items:center;color:var(--muted);transition:color .2s,background .2s,transform .2s;
+}
+.modal-close:hover{color:#fff;background:rgba(255,255,255,.1);transform:rotate(90deg)}
+.modal-close svg{width:16px;height:16px}
+.modal-visual{
+  position:relative;display:flex;flex-direction:column;padding:22px;
+  background:
+    radial-gradient(90% 60% at 50% 10%,var(--accent-soft),transparent 65%),
+    linear-gradient(170deg,#12151a,#090b0e);
+  border-right:1px solid var(--line);
+}
+.mv-stage{position:relative;flex:1;min-height:330px;display:grid;place-items:center}
+.mv-stage .rig-svg{width:min(100%,330px);height:380px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.4))}
+.mv-stage .stage-ring{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(255,255,255,.08);animation:spin 40s linear infinite}
+.mv-stage .stage-ring::after{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.mv-controls{display:flex;align-items:center;gap:9px;margin-top:8px}
+.mv-controls button{
+  height:40px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(255,255,255,.045);
+  display:inline-flex;align-items:center;gap:7px;padding:0 14px;font-size:12px;font-weight:600;color:var(--text);
+  transition:background .2s,border-color .2s;
+}
+.mv-controls button:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+.mv-controls button svg{width:14px;height:14px}
+.mv-controls .mv-badge{margin-left:auto;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);display:flex;align-items:center;gap:6px}
+.mv-controls .mv-badge i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite}
+.modal-content{padding:30px 30px 26px;overflow-y:auto;max-height:calc(100vh - 48px)}
+.mc-eyebrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mc-group{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.mc-level{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:5px;border:1px solid var(--line);color:var(--muted)}
+.mc-level.pemula{color:#9fe870;border-color:rgba(159,232,112,.22);background:rgba(159,232,112,.06)}
+.mc-level.menengah{color:#ffd166;border-color:rgba(255,209,102,.22);background:rgba(255,209,102,.06)}
+.mc-level.mahir{color:#ff8f8f;border-color:rgba(255,143,143,.22);background:rgba(255,143,143,.06)}
+.modal-content h2{font-family:var(--font-display);font-size:clamp(25px,3vw,34px);letter-spacing:-.035em;line-height:1.1;margin-top:9px}
+.mc-desc{font-size:13.5px;color:var(--muted);line-height:1.7;margin-top:10px}
+.mc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
+.mc-stat{padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.mc-stat span{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:3px}
+.mc-stat b{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.mc-block{margin-top:22px}
+.mc-block h3{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:11px;font-weight:700}
+.mc-block h3 svg{width:14px;height:14px;color:var(--accent)}
+.steps{display:flex;flex-direction:column;gap:9px;counter-reset:step}
+.step{display:flex;gap:11px;font-size:13px;color:#c9ced4;line-height:1.6}
+.step::before{
+  counter-increment:step;content:counter(step);flex-shrink:0;width:22px;height:22px;border-radius:50%;
+  border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);
+  display:grid;place-items:center;font-size:10.5px;font-weight:700;margin-top:1px;
+}
+.tips{display:flex;flex-direction:column;gap:8px}
+.tip{position:relative;padding:10px 12px 10px 31px;border-radius:9px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);font-size:12.5px;color:var(--muted);line-height:1.55}
+.tip::before{content:"";position:absolute;left:13px;top:16px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.muscles{display:flex;flex-wrap:wrap;gap:6px}
+.muscle{font-size:11px;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.025)}
+.modal-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.modal-nav button{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--muted);padding:8px 11px;border-radius:8px;border:1px solid transparent;transition:color .2s,background .2s,border-color .2s}
+.modal-nav button:hover{color:var(--text);background:rgba(255,255,255,.05);border-color:var(--line)}
+.modal-nav button:disabled{opacity:.3;cursor:default}
+.modal-nav button svg{width:14px;height:14px}
+.modal-nav .mn-count{font-size:11px;color:var(--muted-2);letter-spacing:.08em}
+
+/* ============ RIG STYLES ============ */
+.rig-svg{overflow:visible}
+.rig-svg .ln{stroke:#e9edf1;stroke-width:5;stroke-linecap:round;fill:none}
+.rig-svg .ln.thin{stroke-width:3.6}
+.rig-svg .head{fill:none;stroke:#e9edf1;stroke-width:4;stroke-linecap:round}
+.rig-svg .accent-limb .ln{stroke:var(--rig-accent,var(--lime))}
+.rig-svg .far .ln{stroke:#e9edf1;opacity:.38}
+.rig-svg .far .head{opacity:.38}
+.rig-svg.view-front .far .ln,.rig-svg.view-front .far .hand-line,.rig-svg.view-front .far .head{opacity:1}
+.rig-svg .hand-line{stroke:var(--rig-accent,var(--lime));stroke-width:4;stroke-linecap:round}
+.rig-svg .far .hand-line{stroke:#e9edf1;opacity:.35}
+.rig-svg .eq-line{stroke:#9aa3ad;stroke-width:2.5;stroke-linecap:round}
+.rig-svg .eq-weight{fill:#ff6b6b}
+.rig-svg .eq-weight-2{fill:#ffb86b}
+.rig-svg .eq-plate{fill:none;stroke:#9aa3ad;stroke-width:2.5}
+.rig-svg .eq-cable{stroke:#5f6873;stroke-width:1.6;stroke-dasharray:4 4;fill:none}
+.rig-svg .eq-pulley{fill:#5f6873}
+.rig-svg .eq-bar{stroke:#c3c9d1;stroke-width:3;stroke-linecap:round}
+.rig-svg .scene-line{stroke:rgba(255,255,255,.09);stroke-width:2;stroke-linecap:round;fill:none}
+.rig-svg .scene-fill{fill:rgba(255,255,255,.035);stroke:rgba(255,255,255,.09);stroke-width:1.5}
+.rig-svg .scene-accent{stroke:rgba(216,255,62,.22);stroke-width:1.5;fill:none}
+.rig-svg .shadow{fill:rgba(0,0,0,.3);filter:blur(2px)}
+
+/* ============ ANIMATIONS ============ */
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.reveal{opacity:0}
+.reveal.in{animation:reveal .7s var(--ease) forwards}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:46px}
+  .hero-card{width:min(100%,390px);aspect-ratio:1/.95;margin-inline:auto}
+  .hero h1{font-size:clamp(44px,7vw,66px)}
+  .hero-stats{max-width:none}
+  .groups-grid{grid-template-columns:repeat(2,1fr)}
+  .guide-grid{grid-template-columns:1fr}
+  .nav-inner{gap:18px}
+  .nav-search{min-width:150px;flex:1;max-width:230px}
+  .modal-dialog{grid-template-columns:340px 1fr}
+  .mv-stage .rig-svg{height:320px}
+}
+@media (max-width:820px){
+  :root{--nav-h:64px}
+  .wrap{width:calc(100% - 32px)}
+  .nav-inner{width:calc(100% - 32px);gap:14px}
+  .nav-links{display:none}
+  .nav-search{display:none}
+  .nav-cta{height:38px;padding:0 14px;margin-left:auto}
+  .menu-btn{display:flex}
+  .hero{padding-top:calc(var(--nav-h) + 34px)}
+  .hero-metric.m1{right:-4px}
+  .hero-metric.m2{left:-4px}
+  .section{padding:64px 0}
+  .section-head{flex-direction:column;align-items:flex-start;gap:16px}
+  .groups-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .group-card{min-height:300px}
+  .gc-visual{height:150px}
+  .gc-visual .rig-svg{width:126px;height:144px}
+  .gc-desc{display:none}
+  .gc-body{padding:15px}
+  .gc-title{font-size:18px}
+  .detail-hero{grid-template-columns:1fr;padding:26px}
+  .detail-hero .detail-rig{display:none}
+  .detail-hero .detail-copy{position:relative;z-index:1}
+  .exercise-grid{grid-template-columns:1fr}
+  .modal{padding:0;align-items:flex-end}
+  .modal-dialog{grid-template-columns:1fr;max-height:94vh;border-radius:22px 22px 0 0;overflow-y:auto}
+  .modal-visual{flex-direction:row;align-items:center;padding:14px;border-right:none;border-bottom:1px solid var(--line);min-height:180px}
+  .mv-stage{min-height:0;height:190px;flex:1}
+  .mv-stage .rig-svg{width:170px;height:200px}
+  .mv-stage .stage-ring{width:150px}
+  .mv-controls{flex-direction:column;align-items:stretch;width:128px;margin-top:0}
+  .mv-controls .mv-badge{margin-left:0;justify-content:center}
+  .modal-content{padding:22px 20px 26px;max-height:none;overflow:visible}
+  .footer-bottom .disc{text-align:left}
+  .footer-cols{gap:36px}
+}
+@media (max-width:560px){
+  .hero-card{width:100%;max-width:360px}
+  .hero-metric.m3{display:none}
+  .hero h1{font-size:clamp(38px,11.5vw,54px)}
+  .hero p.lead{font-size:14.5px}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 0;padding-top:20px}
+  .stat{padding-right:0}
+  .stat + .stat{border-left:none;padding-left:0}
+  .stat:nth-child(even){border-left:1px solid var(--line);padding-left:18px}
+  .stat b{font-size:21px}
+  .stat span{font-size:10.5px}
+  .groups-grid{grid-template-columns:1fr}
+  .group-card{min-height:290px;flex-direction:row}
+  .gc-visual{height:auto;width:44%;border-bottom:none;border-right:1px solid rgba(255,255,255,.05);flex-shrink:0}
+  .gc-visual .rig-svg{width:100%;height:100%;max-height:200px;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .group-card:hover .gc-visual .rig-svg{transform:translate(-50%,-50%) scale(1.05)}
+  .gc-body{width:56%}
+  .gc-desc{display:-webkit-box}
+  .gc-num{font-size:9px;left:10px;top:10px}
+  .gc-badge{display:none}
+  .hero-metric{padding:8px 10px}
+  .hero-metric .ic{width:26px;height:26px}
+  .hero-metric b{font-size:11px}
+  .hero-metric span{font-size:9.5px}
+  .section-head .right{display:none}
+  .mc-stats{grid-template-columns:1fr 1fr}
+  .mc-stats .mc-stat:last-child{grid-column:1/-1}
+  .detail-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+  .modal-visual{flex-direction:column;min-height:250px}
+  .mv-stage{width:100%;height:200px}
+  .mv-controls{flex-direction:row;width:100%}
+  .mv-controls .mv-badge{margin-left:auto}
+  .footer-cols{gap:28px}
+  .footer-col a{font-size:12px}
+  .detail-actions{display:none}
+  .split-row{gap:9px}
+  .split-tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Gympedia, ke atas">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>
+      </span>
+      <span>GYM<b>PEDIA</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a class="nav-link" href="#grup-otot">Grup Otot</a>
+      <a class="nav-link" href="#panduan">Panduan</a>
+      <a class="nav-link" href="#pemula">Untuk Pemula</a>
+    </nav>
+    <div class="nav-search" id="navSearchWrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="text" placeholder="Cari gerakan..." autocomplete="off" aria-label="Cari gerakan" />
+      <kbd>/</kbd>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <button class="nav-cta" id="randomBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+      Acak Gerakan
+    </button>
+  </div>
+</header>
+
+<div class="search-pop" id="searchPop" role="listbox" aria-label="Hasil pencarian"></div>
+
+<!-- MAIN -->
+<main id="mainView">
+  <!-- HERO -->
+  <section class="hero wrap" id="top">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse"></span> Panduan gym untuk pemula</span>
+        <h1>Latihan tepat,<br><em>hasil nyata.</em></h1>
+        <p class="lead">10 grup otot, 80 gerakan, animasi interaktif. Pelajari cara melatih bahu, punggung, dada, perut, kaki, hingga bisep dan trisep — tanpa bingung mulai dari mana.</p>
+        <div class="hero-actions">
+          <a class="btn btn-lime" href="#grup-otot">
+            Jelajahi Gerakan
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <button class="btn btn-ghost" id="randomBtn2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            Kejutkan saya
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>10</b><span>Grup otot</span></div>
+          <div class="stat"><b>80</b><span>Gerakan</span></div>
+          <div class="stat"><b>8 <i>×</i></b><span>Gerakan per otot</span></div>
+          <div class="stat"><b>100<i>%</i></b><span>Gratis</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <span class="hero-tag"><span class="live"></span> Live demo</span>
+          <svg class="rig-svg" id="heroRig" viewBox="0 0 200 230" aria-label="Animasi dumbbell bicep curl"></svg>
+          <div class="hero-metric m1">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg></span>
+            <div><b>Dumbbell Curl</b><span>Bisep • 3 × 12</span></div>
+          </div>
+          <div class="hero-metric m2">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>
+            <div><b>Form benar</b><span>Langkah demi langkah</span></div>
+          </div>
+          <div class="hero-metric m3">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
+            <div><b>10 grup otot</b><span>Terarah & seimbang</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- GROUPS -->
+  <section class="section wrap" id="grup-otot">
+    <div class="section-head reveal">
+      <div class="left">
+        <span class="kicker">10 grup otot</span>
+        <h2>Pilih area yang mau<br>kamu latih hari ini.</h2>
+        <p>Setiap grup otot punya 8 gerakan pilihan dengan animasi, cara melakukan, dan tips form. Klik salah satu untuk mulai.</p>
+      </div>
+      <div class="right">
+        <span class="chip-count"><b>80</b> gerakan tersedia</span>
+      </div>
+    </div>
+    <div class="groups-grid" id="groupsGrid"></div>
+  </section>
+
+  <!-- GUIDE -->
+  <section class="section wrap" id="panduan">
+    <div class="section-head reveal">
+      <div class="left">
+        <span class="kicker">Panduan singkat</span>
+        <h2>Baru mulai? Ikuti<br>tiga aturan ini.</h2>
+        <p>Progress datang dari konsistensi dan teknik, bukan dari beban yang paling berat di gym.</p>
+      </div>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-cards reveal">
+        <article class="guide-card">
+          <span class="num">01</span>
+          <div>
+            <h3>Mulai dari beban yang bisa kamu kontrol</h3>
+            <p>Pilih beban yang membuat 2–3 repetisi terakhir terasa menantang, tapi form tetap rapi. Naikkan beban perlahan setiap minggu.</p>
+          </div>
+        </article>
+        <article class="guide-card">
+          <span class="num">02</span>
+          <div>
+            <h3>Utamakan rentang gerak penuh</h3>
+            <p>Gerakan pendek dengan beban besar bukan otot, itu ego. Turunkan beban dan rasakan otot bekerja dari awal sampai akhir repetisi.</p>
+          </div>
+        </article>
+        <article class="guide-card">
+          <span class="num">03</span>
+          <div>
+            <h3>Istirahat adalah bagian dari latihan</h3>
+            <p>Tidur 7–8 jam, makan cukup protein, dan beri otot yang sama waktu pulih 48 jam. Otot tumbuh saat kamu istirahat, bukan saat mengangkat.</p>
+          </div>
+        </article>
+      </div>
+      <aside class="split-panel reveal" id="pemula">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>
+          Contoh split 4 hari
+        </h3>
+        <p class="sub">Cocok untuk pemula yang baru mulai 3–4 kali seminggu.</p>
+        <div class="split-list">
+          <div class="split-row"><span class="split-day">Sen</span><span class="split-name">Dada &amp; Trisep</span><span class="split-tag">Push</span></div>
+          <div class="split-row"><span class="split-day">Sel</span><span class="split-name">Punggung &amp; Bisep</span><span class="split-tag">Pull</span></div>
+          <div class="split-row"><span class="split-day">Rab</span><span class="split-name">Istirahat aktif</span><span class="split-tag rest">Recovery</span></div>
+          <div class="split-row"><span class="split-day">Kam</span><span class="split-name">Kaki &amp; Bokong</span><span class="split-tag">Legs</span></div>
+          <div class="split-row"><span class="split-day">Jum</span><span class="split-name">Bahu, Perut &amp; Lengan</span><span class="split-tag">Accessory</span></div>
+          <div class="split-row"><span class="split-day">Sab</span><span class="split-name">Kardio / Jalan santai</span><span class="split-tag rest">Ringan</span></div>
+          <div class="split-row"><span class="split-day">Min</span><span class="split-name">Istirahat penuh</span><span class="split-tag rest">Off</span></div>
+        </div>
+        <div class="split-note">Sesuaikan urutan hari dengan jadwalmu. Yang penting: 48 jam jeda untuk otot yang sama.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg></span>
+            <span>GYM<b>PEDIA</b></span>
+          </a>
+          <p>Edukasi latihan beban yang sederhana, visual, dan bisa langsung dipraktikkan. Dibuat untuk kamu yang baru mulai.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Grup Otot</h4>
+            <a href="#grup-otot" data-footer-group="bahu">Bahu</a>
+            <a href="#grup-otot" data-footer-group="punggung">Punggung</a>
+            <a href="#grup-otot" data-footer-group="dada">Dada</a>
+            <a href="#grup-otot" data-footer-group="perut">Perut</a>
+            <a href="#grup-otot" data-footer-group="kaki">Kaki</a>
+          </div>
+          <div class="footer-col">
+            <h4>Lainnya</h4>
+            <a href="#grup-otot" data-footer-group="bisep">Bisep</a>
+            <a href="#grup-otot" data-footer-group="trisep">Trisep</a>
+            <a href="#grup-otot" data-footer-group="bokong">Bokong</a>
+            <a href="#grup-otot" data-footer-group="lengan-bawah">Lengan Bawah</a>
+            <a href="#grup-otot" data-footer-group="betis">Betis</a>
+          </div>
+          <div class="footer-col">
+            <h4>Panduan</h4>
+            <a href="#panduan">Aturan dasar</a>
+            <a href="#pemula">Split mingguan</a>
+            <a href="#" id="footerRandom">Acak gerakan</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Gympedia. Dibuat untuk belajar, bukan pengganti instruktur.</p>
+        <p class="disc">Konsultasikan kondisi kesehatanmu dengan dokter atau pelatih bersertifikat sebelum memulai program latihan baru.</p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- GROUP DETAIL -->
+<main id="groupView" class="hidden">
+  <div class="wrap" id="groupViewInner"></div>
+</main>
+
+<!-- EXERCISE MODAL -->
+<div class="modal" id="exerciseModal" role="dialog" aria-modal="true" aria-label="Detail gerakan">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-dialog" id="modalDialog"></div>
+</div>
+
+<script>
+/* ============================================================
+   DATA — 10 grup otot × 8 gerakan
+   ============================================================ */
+const E = (name, pattern, level, sets, reps, desc, steps, tips, muscles) =>
+  ({ name, pattern, level, sets, reps, desc, steps, tips, muscles });
+
+const GROUPS = [
+  {
+    id: 'bahu', name: 'Bahu', latin: 'Deltoid', color: '#d8ff3e',
+    desc: 'Bentuk bahu yang lebar dan kuat dari tiga sisi deltoid.',
+    long: 'Deltoid terdiri dari tiga bagian: depan, samping, dan belakang. Melatih ketiganya membuat bahu terlihat penuh, meningkatkan stabilitas sendi, dan membantu gerakan mendorong maupun menarik.',
+    exercises: [
+      E('Shoulder Press', 'overheadPress', 'Menengah', '3–4 set', '8–12 rep',
+        'Mendorong beban ke atas kepala untuk melatih hampir seluruh deltoid sekaligus.',
+        ['Berdiri atau duduk dengan punggung tegak, pegang dumbbell setinggi bahu.', 'Dorong beban lurus ke atas sampai lengan hampir penuh, tanpa mengunci siku.', 'Turunkan perlahan dan terkontrol kembali ke posisi awal.'],
+        ['Kencangkan perut agar punggung bawah tidak melengkung.', 'Jangan mengangkat bahu ke arah telinga saat mendorong.'],
+        ['Deltoid anterior', 'Deltoid lateral', 'Triceps']),
+      E('Lateral Raise', 'lateralRaise', 'Pemula', '3 set', '12–15 rep',
+        'Mengangkat lengan ke samping untuk menambah lebar dan bentuk bahu.',
+        ['Berdiri tegak, pegang dumbbell ringan di samping badan.', 'Angkat lengan ke samping dengan siku sedikit ditekuk hingga setinggi bahu.', 'Turunkan perlahan, jangan mengayun.'],
+        ['Bayangkan kamu menuangkan air dari botol di tangan.', 'Beban ringan dengan form rapi lebih efektif daripada beban berat.'],
+        ['Deltoid lateral', 'Supraspinatus']),
+      E('Front Raise', 'frontRaise', 'Pemula', '3 set', '12–15 rep',
+        'Mengangkat lengan ke depan untuk melatih bagian depan bahu.',
+        ['Berdiri tegak dengan dumbbell di depan paha.', 'Angkat satu atau dua lengan lurus ke depan hingga setinggi bahu.', 'Tahan sebentar, lalu turunkan dengan kontrol.'],
+        ['Jangan memakai momentum tubuh untuk mengangkat beban.', 'Jaga pergelangan tangan netral sepanjang gerakan.'],
+        ['Deltoid anterior', 'Pectoralis minor']),
+      E('Arnold Press', 'arnoldPress', 'Menengah', '3 set', '10–12 rep',
+        'Variasi shoulder press dengan rotasi pergelangan yang melibatkan lebih banyak serat deltoid.',
+        ['Mulai dengan dumbbell di depan dada, telapak tangan menghadap kamu.', 'Putar tangan ke luar sambil mendorong beban ke atas kepala.', 'Turunkan dengan gerakan sebaliknya hingga kembali ke depan dada.'],
+        ['Lakukan rotasi dengan halus, jangan memutar mendadak.', 'Gunakan beban lebih ringan dibanding shoulder press biasa.'],
+        ['Deltoid anterior', 'Deltoid lateral', 'Triceps']),
+      E('Upright Row', 'uprightRow', 'Menengah', '3 set', '10–12 rep',
+        'Menarik beban ke arah dagu untuk melatih bahu dan trapezius atas.',
+        ['Berdiri memegang barbell dengan tangan selebar bahu.', 'Tarik beban ke atas sepanjang badan, siku mengarah ke atas.', 'Berhenti setinggi dada atau dagu, lalu turunkan perlahan.'],
+        ['Jangan menarik terlalu tinggi jika terasa tidak nyaman di bahu.', 'Gunakan grip yang tidak terlalu sempit.'],
+        ['Deltoid lateral', 'Trapezius', 'Rhomboid']),
+      E('Rear Delt Fly', 'rearDeltFly', 'Pemula', '3 set', '12–15 rep',
+        'Membuka lengan ke belakang untuk melatih deltoid posterior dan memperbaiki postur bahu.',
+        ['Condongkan badan sedikit, pegang dumbbell ringan dengan siku sedikit ditekuk.', 'Buka kedua lengan ke samping dan ke belakang hingga setinggi bahu.', 'Tahan sebentar, lalu turunkan perlahan tanpa mengayun.'],
+        ['Fokus pada otot belakang bahu, bukan beban berat.', 'Jangan mengangkat bahu ke telinga saat membuka lengan.'],
+        ['Deltoid posterior', 'Rhomboid', 'Trapezius tengah']),
+      E('Barbell Overhead Press', 'barbellPress', 'Menengah', '3 set', '8–10 rep',
+        'Shoulder press dengan barbell untuk beban progresif dan kekuatan bahu menyeluruh.',
+        ['Berdiri dengan barbell di depan bahu, grip sedikit lebih lebar dari bahu.', 'Kencangkan perut, dorong bar lurus ke atas hingga lengan hampir penuh.', 'Turunkan bar terkontrol kembali ke depan bahu.'],
+        ['Jaga pergelangan tangan tetap di atas siku.', 'Jangan mencondongkan badan ke belakang saat mendorong.'],
+        ['Deltoid anterior', 'Deltoid lateral', 'Triceps', 'Trapezius atas']),
+      E('Dumbbell Shrug', 'shrug', 'Pemula', '3 set', '15–20 rep',
+        'Mengangkat bahu ke arah telinga untuk melatih trapezius atas dan tampilan bahu yang kuat.',
+        ['Berdiri tegak, pegang dumbbell di samping badan dengan lengan lurus.', 'Angkat kedua bahu setinggi mungkin ke arah telinga.', 'Tahan sebentar, lalu turunkan perlahan.'],
+        ['Jangan memutar bahu; angkat lurus ke atas.', 'Hindari mengayun badan atau menekuk siku.'],
+        ['Trapezius atas', 'Levator scapulae', 'Deltoid lateral']),
+    ]
+  },
+  {
+    id: 'punggung', name: 'Punggung', latin: 'Latissimus & Rhomboid', color: '#5eead4',
+    desc: 'Punggung lebar dan postur yang lebih baik.',
+    long: 'Otot punggung adalah kelompok besar yang membentuk huruf V pada tubuh. Melatihnya membantu postur, mengurangi nyeri punggung, dan membuat gerakan menarik sehari-hari terasa lebih mudah.',
+    exercises: [
+      E('Pull-up', 'pullup', 'Mahir', '3 set', '6–10 rep',
+        'Gerakan bodyweight terbaik untuk membangun punggung dan kekuatan cengkeraman.',
+        ['Bergantung di bar dengan telapak tangan menghadap ke depan.', 'Tarik tubuh ke atas hingga dagu melewati bar.', 'Turunkan tubuh perlahan hingga lengan hampir lurus.'],
+        ['Mulai dengan bantuan band atau lat pulldown jika belum kuat.', 'Hindari mengayun dan mengangkat dagu untuk mencapai bar.'],
+        ['Latissimus dorsi', 'Biceps', 'Rhomboid']),
+      E('Lat Pulldown', 'pulldown', 'Pemula', '3 set', '10–12 rep',
+        'Versi mesin dari pull-up yang ramah pemula untuk melatih latissimus.',
+        ['Duduk dengan paha terkunci di bawah bantalan, pegang bar lebar.', 'Tarik bar ke arah dada atas sambil menurunkan tulang belikat.', 'Lepaskan perlahan hingga lengan kembali lurus.'],
+        ['Tarik dengan siku, bukan dengan tangan.', 'Jangan menarik bar ke belakang leher.'],
+        ['Latissimus dorsi', 'Biceps', 'Teres major']),
+      E('Seated Row', 'seatedRow', 'Pemula', '3 set', '10–12 rep',
+        'Menarik kabel ke arah perut untuk melatih ketebalan punggung.',
+        ['Duduk tegak, kaki menapak, pegang handle dengan lengan lurus.', 'Tarik handle ke arah perut sambil merapatkan tulang belikat.', 'Tahan sebentar, lalu lepaskan dengan kontrol.'],
+        ['Jaga punggung tetap netral, jangan membungkuk ke depan.', 'Jangan menggunakan ayunan badan untuk menarik beban.'],
+        ['Latissimus dorsi', 'Rhomboid', 'Trapezius tengah']),
+      E('Bent-over Row', 'bentRow', 'Menengah', '3 set', '8–12 rep',
+        'Gerakan compound dengan barbell untuk punggung yang kuat dan padat.',
+        ['Bungkukkan badan sekitar 45–60 derajat dengan punggung lurus.', 'Tarik barbell ke arah perut bawah, siku mendekati badan.', 'Turunkan beban perlahan hingga lengan lurus.'],
+        ['Jangan membulatkan punggung saat mengangkat.', 'Pilih beban yang bisa kamu tarik tanpa menghentak.'],
+        ['Latissimus dorsi', 'Rhomboid', 'Erector spinae']),
+      E('Face Pull', 'facePull', 'Pemula', '3 set', '15 rep',
+        'Menarik tali ke arah wajah untuk melatih punggung atas dan kesehatan bahu.',
+        ['Pasang tali setinggi wajah, pegang dengan telapak menghadap ke dalam.', 'Tarik tali ke arah wajah sambil membuka siku ke samping.', 'Tahan sebentar, lalu lepaskan perlahan.'],
+        ['Fokus pada otot belakang bahu, bukan beban berat.', 'Jaga siku tetap setinggi pergelangan tangan.'],
+        ['Deltoid posterior', 'Rhomboid', 'Trapezius']),
+      E('Single-Arm Dumbbell Row', 'oneArmRow', 'Pemula', '3 set', '10–12 per sisi',
+        'Mendayung satu lengan dengan badan condong untuk melatih sisi punggung secara terpisah.',
+        ['Condongkan badan dan topang tangan bebas di paha, punggung lurus.', 'Pegang dumbbell dengan lengan lurus, lalu tarik ke arah pinggul.', 'Tahan sebentar, turunkan perlahan dan ulangi sisi lain.'],
+        ['Tarik dengan siku, jangan memutar badan.', 'Jaga leher tetap netral dan pandangan ke lantai.'],
+        ['Latissimus dorsi', 'Rhomboid', 'Biceps', 'Trapezius tengah']),
+      E('Straight-Arm Pulldown', 'straightArmPulldown', 'Menengah', '3 set', '12–15 rep',
+        'Menarik kabel dengan lengan lurus untuk mengisolasi latissimus tanpa bantuan bisep.',
+        ['Berdiri menghadap mesin, pegang bar tinggi dengan lengan lurus.', 'Tarik bar ke arah paha sambil menjaga siku sedikit ditekuk.', 'Kembalikan perlahan hingga lengan kembali ke atas.'],
+        ['Jaga siku tetap hampir lurus sepanjang gerakan.', 'Fokus pada kontraksi punggung, bukan beban berat.'],
+        ['Latissimus dorsi', 'Teres major', 'Triceps panjang']),
+      E('Chest-Supported Row', 'chestRow', 'Pemula', '3 set', '12–15 rep',
+        'Mendayung sambil dada bertumpu di bench miring agar punggung bekerja tanpa beban punggung bawah.',
+        ['Berbaring tengkurap di bench miring, dada menempel pada bantalan.', 'Biarkan lengan menggantung, lalu tarik dumbbell ke arah dada.', 'Tahan sebentar, lalu turunkan perlahan.'],
+        ['Jangan mengangkat dada dari bantalan.', 'Tarik dengan siku dan rapatkan tulang belikat.'],
+        ['Latissimus dorsi', 'Rhomboid', 'Trapezius tengah', 'Biceps']),
+    ]
+  },
+  {
+    id: 'dada', name: 'Dada', latin: 'Pectoralis Major', color: '#ff8a5c',
+    desc: 'Dada penuh dan kuat untuk gerakan mendorong.',
+    long: 'Otot dada membantu kamu mendorong, melempar, dan menstabilkan bahu. Melatih dada dari berbagai sudut membuat bentuknya lebih penuh dan seimbang.',
+    exercises: [
+      E('Push-up', 'pushup', 'Pemula', '3 set', '10–15 rep',
+        'Gerakan bodyweight klasik yang melatih dada, bahu, dan inti tubuh sekaligus.',
+        ['Posisi plank dengan tangan sedikit lebih lebar dari bahu.', 'Turunkan tubuh hingga dada hampir menyentuh lantai.', 'Dorong kembali ke atas sambil menjaga tubuh tetap lurus.'],
+        ['Jangan biarkan pinggul turun atau naik.', 'Jika terlalu sulit, lakukan dengan lutut di lantai.'],
+        ['Pectoralis major', 'Deltoid anterior', 'Triceps']),
+      E('Bench Press', 'benchPress', 'Menengah', '3–4 set', '8–12 rep',
+        'Raja gerakan dada untuk membangun kekuatan dan massa otot.',
+        ['Berbaring di bench, kaki menapak, pegang barbell selebar bahu lebih.', 'Turunkan bar ke tengah dada dengan siku sekitar 45 derajat.', 'Dorong bar ke atas hingga lengan hampir lurus.'],
+        ['Selalu gunakan pengaman atau spotter saat beban berat.', 'Jaga tulang belikat tetap terkunci dan dada terangkat.'],
+        ['Pectoralis major', 'Deltoid anterior', 'Triceps']),
+      E('Incline Press', 'inclinePress', 'Menengah', '3 set', '10–12 rep',
+        'Menekan pada bangku miring untuk menargetkan dada bagian atas.',
+        ['Atur bench pada kemiringan 30–45 derajat.', 'Turunkan dumbbell ke samping dada dengan kontrol.', 'Dorong ke atas hingga lengan hampir lurus.'],
+        ['Jangan mengatur kemiringan terlalu tinggi, bahu akan lebih dominan.', 'Pertahankan pergelangan tangan di atas siku.'],
+        ['Pectoralis major (atas)', 'Deltoid anterior', 'Triceps']),
+      E('Dumbbell Pullover', 'pullover', 'Menengah', '3 set', '10–12 rep',
+        'Membuka dada dan melatih serratus dengan rentang gerak yang panjang.',
+        ['Berbaring di bench, pegang satu dumbbell dengan kedua tangan di atas dada.', 'Turunkan dumbbell ke belakang kepala dengan siku sedikit ditekuk.', 'Tarik kembali ke atas dada dengan kontrol.'],
+        ['Jangan menurunkan beban terlalu jauh jika bahu terasa tidak nyaman.', 'Jaga pinggang tetap menempel di bench.'],
+        ['Pectoralis major', 'Serratus anterior', 'Latissimus']),
+      E('Chest Dip', 'chestDip', 'Mahir', '3 set', '8–12 rep',
+        'Gerakan bodyweight dengan penekanan pada dada bagian bawah.',
+        ['Pegang bar paralel dan angkat tubuh dengan lengan lurus.', 'Condongkan badan ke depan, tekuk siku hingga dada turun.', 'Dorong tubuh kembali ke atas tanpa mengunci siku.'],
+        ['Condongkan badan ke depan untuk melibatkan dada lebih banyak.', 'Hindari turun terlalu dalam jika bahu sensitif.'],
+        ['Pectoralis major (bawah)', 'Triceps', 'Deltoid anterior']),
+      E('Dumbbell Bench Press', 'dbBenchPress', 'Pemula', '3 set', '10–12 rep',
+        'Bench press dengan dumbbell untuk rentang gerak lebih luas dan keseimbangan kiri-kanan.',
+        ['Berbaring di bench, pegang dumbbell di samping dada.', 'Dorong kedua dumbbell ke atas hingga lengan hampir lurus.', 'Turunkan perlahan dengan siku sekitar 45 derajat.'],
+        ['Jaga pergelangan tangan tetap di atas siku.', 'Turunkan dumbbell secara terkontrol, jangan menjatuhkannya.'],
+        ['Pectoralis major', 'Deltoid anterior', 'Triceps']),
+      E('Cable Crossover', 'cableFly', 'Menengah', '3 set', '12–15 rep',
+        'Menarik dua kabel dari atas untuk menyatukan tangan di depan dada dan membentuk otot dada.',
+        ['Berdiri di tengah mesin, pegang kedua handle dengan lengan terbuka.', 'Tarik handle ke depan dan satukan tangan di depan dada.', 'Tahan sebentar, lalu buka kembali perlahan.'],
+        ['Tekuk siku sedikit dan kunci sudutnya.', 'Condongkan badan sedikit ke depan agar dada lebih aktif.'],
+        ['Pectoralis major', 'Deltoid anterior', 'Serratus anterior']),
+      E('Decline Push-up', 'declinePushup', 'Menengah', '3 set', '10–15 rep',
+        'Push-up dengan kaki lebih tinggi untuk menekankan dada bagian atas dan bahu.',
+        ['Letakkan kedua kaki di bangku, tangan di lantai selebar bahu.', 'Turunkan dada hingga hampir menyentuh lantai.', 'Dorong kembali ke atas sambil menjaga tubuh tetap lurus.'],
+        ['Semakin tinggi kaki, semakin besar beban pada bahu.', 'Jaga pinggul tetap sejajar, jangan melengkung.'],
+        ['Pectoralis major (atas)', 'Deltoid anterior', 'Triceps', 'Inti tubuh']),
+    ]
+  },
+  {
+    id: 'perut', name: 'Perut', latin: 'Rectus Abdominis', color: '#f472b6',
+    desc: 'Inti tubuh yang kuat, stabil, dan terlindungi.',
+    long: 'Otot perut bukan hanya soal six-pack. Inti tubuh yang kuat menjaga postur, melindungi punggung, dan membuat angkatan berat terasa lebih stabil.',
+    exercises: [
+      E('Crunch', 'crunch', 'Pemula', '3 set', '15–20 rep',
+        'Gerakan dasar untuk melatih bagian atas perut.',
+        ['Berbaring telentang, lutut ditekuk, tangan di samping kepala.', 'Angkat bahu dari lantai dengan mengencangkan perut.', 'Turunkan perlahan tanpa menarik leher.'],
+        ['Jangan menarik kepala dengan tangan.', 'Fokus pada kontraksi perut, bukan seberapa tinggi badan terangkat.'],
+        ['Rectus abdominis', 'Obliques']),
+      E('Plank', 'plank', 'Pemula', '3 set', '30–60 detik',
+        'Menahan posisi lurus untuk melatih stabilitas inti tubuh.',
+        ['Posisi siku di bawah bahu, kaki lurus ke belakang.', 'Kencangkan perut dan bokong, jaga tubuh membentuk garis lurus.', 'Tahan selama target waktu tanpa menahan napas.'],
+        ['Jangan biarkan pinggul naik atau turun.', 'Jika terasa di punggung bawah, tarik napas dan kencangkan perut lebih kuat.'],
+        ['Rectus abdominis', 'Transverse abdominis', 'Obliques']),
+      E('Leg Raise', 'legRaise', 'Menengah', '3 set', '12–15 rep',
+        'Mengangkat kaki untuk melatih perut bagian bawah.',
+        ['Berbaring telentang, tangan di samping badan atau bawah pinggul.', 'Angkat kedua kaki lurus hingga membentuk sudut 90 derajat.', 'Turunkan perlahan tanpa menyentuh lantai.'],
+        ['Jangan melengkungkan punggung bawah saat menurunkan kaki.', 'Tekuk lutut jika gerakan terasa terlalu berat.'],
+        ['Rectus abdominis (bawah)', 'Hip flexor']),
+      E('Hollow Hold', 'hollow', 'Menengah', '3 set', '20–40 detik',
+        'Isometrik untuk membangun kontrol dan kekuatan inti tubuh.',
+        ['Berbaring telentang, angkat bahu dan kaki dari lantai.', 'Luruskan lengan ke belakang kepala dan tahan posisi.', 'Jaga punggung bawah tetap menempel di lantai.'],
+        ['Tekuk lutut jika punggung mulai melengkung.', 'Bernapaslah perlahan, jangan menahan napas.'],
+        ['Rectus abdominis', 'Transverse abdominis']),
+      E('Russian Twist', 'russianTwist', 'Menengah', '3 set', '20 putaran',
+        'Memutar tubuh dengan beban untuk melatih otot samping perut.',
+        ['Duduk dengan lutut ditekuk, badan sedikit condong ke belakang.', 'Pegang beban di depan dada.', 'Putar badan ke kiri dan kanan secara bergantian.'],
+        ['Jaga punggung tetap lurus, jangan membulat.', 'Gerakkan dari perut, bukan hanya tangan.'],
+        ['Obliques', 'Rectus abdominis']),
+      E('Cable Crunch', 'cableCrunch', 'Menengah', '3 set', '12–15 rep',
+        'Crunch dengan tarikan kabel untuk beban progresif pada otot perut.',
+        ['Berlutut menghadap mesin, pegang tali di samping kepala.', 'Kencangkan perut dan tekuk badan ke bawah.', 'Kembali perlahan hingga badan tegak tanpa menarik kabel dengan tangan.'],
+        ['Gerakkan dari perut, bukan dari pinggul atau tangan.', 'Jaga pinggul tetap di tempat sepanjang gerakan.'],
+        ['Rectus abdominis', 'Obliques', 'Transverse abdominis']),
+      E('Hanging Knee Raise', 'hangingKneeRaise', 'Menengah', '3 set', '10–15 rep',
+        'Mengangkat lutut saat bergantung untuk melatih perut bagian bawah dan cengkeraman.',
+        ['Bergantung di bar dengan lengan lurus dan bahu aktif.', 'Angkat kedua lutut ke arah dada dengan kontrol.', 'Turunkan perlahan tanpa mengayun.'],
+        ['Hindari mengayunkan badan untuk menambah momentum.', 'Tekuk lutut jika belum kuat menahan kaki lurus.'],
+        ['Rectus abdominis (bawah)', 'Hip flexor', 'Forearm']),
+      E('Mountain Climber', 'mountainClimber', 'Pemula', '3 set', '30–40 detik',
+        'Gerakan plank dinamis yang melatih inti tubuh sekaligus meningkatkan denyut jantung.',
+        ['Mulai dari posisi plank dengan tangan di bawah bahu.', 'Tarik satu lutut ke arah dada, lalu bergantian dengan kaki lainnya.', 'Jaga pinggul tetap rendah dan ritme tetap stabil.'],
+        ['Jangan mengangkat pinggul terlalu tinggi.', 'Mendaratkan kaki dengan lembut, jangan menghentak.'],
+        ['Rectus abdominis', 'Hip flexor', 'Deltoid', 'Quadriceps']),
+    ]
+  },
+  {
+    id: 'kaki', name: 'Kaki', latin: 'Quadriceps & Hamstring', color: '#a78bfa',
+    desc: 'Kaki kuat untuk gerakan sehari-hari dan performa olahraga.',
+    long: 'Kaki adalah kelompok otot terbesar di tubuh. Melatihnya meningkatkan metabolisme, kekuatan, dan keseimbangan. Jangan pernah melewatkan leg day.',
+    exercises: [
+      E('Squat', 'squat', 'Pemula', '3 set', '12–15 rep',
+        'Gerakan fundamental untuk seluruh otot kaki dan inti tubuh.',
+        ['Berdiri dengan kaki selebar bahu, jari kaki sedikit keluar.', 'Turunkan pinggul seperti duduk ke belakang, lutut mengikuti arah jari kaki.', 'Dorong lantai untuk kembali berdiri tegak.'],
+        ['Jaga punggung tetap lurus dan dada terbuka.', 'Jangan biarkan lutut jatuh ke dalam.'],
+        ['Quadriceps', 'Gluteus maximus', 'Hamstring']),
+      E('Lunge', 'lunge', 'Pemula', '3 set', '10 per kaki',
+        'Melatih keseimbangan dan kekuatan satu kaki dengan rentang gerak panjang.',
+        ['Berdiri tegak dengan dumbbell di samping badan.', 'Langkahkan satu kaki ke depan dan turunkan pinggul.', 'Dorong kembali ke posisi awal, ulangi sisi lain.'],
+        ['Jaga lutut depan tetap di atas pergelangan kaki.', 'Jangan membiarkan badan terlalu condong ke depan.'],
+        ['Quadriceps', 'Gluteus', 'Hamstring']),
+      E('Leg Press', 'legPress', 'Pemula', '3 set', '12–15 rep',
+        'Mesin yang aman untuk melatih kaki dengan beban lebih besar.',
+        ['Duduk dengan punggung menempel pada sandaran, kaki di platform.', 'Turunkan platform hingga lutut membentuk sudut sekitar 90 derajat.', 'Dorong platform kembali tanpa mengunci lutut.'],
+        ['Jangan biarkan pinggul terangkat dari kursi.', 'Tempatkan kaki selebar bahu, jangan terlalu rendah.'],
+        ['Quadriceps', 'Gluteus', 'Hamstring']),
+      E('Romanian Deadlift', 'rdl', 'Menengah', '3 set', '10–12 rep',
+        'Hinge dari pinggul untuk melatih hamstring dan bokong.',
+        ['Berdiri memegang barbell di depan paha, lutut sedikit ditekuk.', 'Dorong pinggul ke belakang sambil menurunkan beban sepanjang kaki.', 'Rasakan hamstring meregang, lalu dorong pinggul ke depan untuk berdiri.'],
+        ['Punggung harus tetap lurus, bukan membulat.', 'Gerakan berasal dari pinggul, bukan dari lutut.'],
+        ['Hamstring', 'Gluteus maximus', 'Erector spinae']),
+      E('Leg Extension', 'legExtension', 'Pemula', '3 set', '12–15 rep',
+        'Isolasi quadriceps dengan gerakan meluruskan lutut.',
+        ['Duduk di mesin dengan bantalan di tulang kering.', 'Luruskan kaki hingga hampir penuh.', 'Tahan sebentar, lalu turunkan perlahan.'],
+        ['Jangan menghentak atau mengayun beban.', 'Fokus pada kontraksi quadriceps di bagian atas.'],
+        ['Quadriceps']),
+      E('Goblet Squat', 'gobletSquat', 'Pemula', '3 set', '12–15 rep',
+        'Squat sambil memegang dumbbell di depan dada untuk postur lebih tegak dan kontrol lebih baik.',
+        ['Berdiri dengan kaki selebar bahu, pegang dumbbell di depan dada.', 'Turunkan pinggul hingga paha sejajar lantai.', 'Dorong lantai dan kembali berdiri tegak.'],
+        ['Jaga dumbbell tetap dekat dengan dada.', 'Buka lutut ke arah luar saat turun.'],
+        ['Quadriceps', 'Gluteus maximus', 'Hamstring', 'Inti tubuh']),
+      E('Step-up', 'stepUp', 'Pemula', '3 set', '10 per kaki',
+        'Naik ke bangku satu kaki untuk melatih kekuatan, keseimbangan, dan kontrol lutut.',
+        ['Berdiri di depan bangku setinggi lutut.', 'Letakkan satu kaki di bangku dan dorong tubuh ke atas.', 'Turunkan perlahan, lalu ulangi sisi lain.'],
+        ['Dorong melalui kaki di bangku, bukan mengayun kaki belakang.', 'Jaga lutut tetap sejajar dengan jari kaki.'],
+        ['Quadriceps', 'Gluteus maximus', 'Hamstring']),
+      E('Lying Leg Curl', 'legCurl', 'Pemula', '3 set', '12–15 rep',
+        'Menekuk lutut sambil tengkurap untuk mengisolasi hamstring.',
+        ['Berbaring tengkurap di bench dengan lutut di tepi.', 'Tekuk lutut dan angkat tumit ke arah bokong.', 'Tahan sebentar, lalu turunkan perlahan.'],
+        ['Jangan mengangkat pinggul dari bench.', 'Kontrol gerakan saat menurunkan beban.'],
+        ['Hamstring', 'Gastrocnemius']),
+    ]
+  },
+  {
+    id: 'bisep', name: 'Bisep', latin: 'Biceps Brachii', color: '#facc15',
+    desc: 'Lengan depan yang lebih penuh saat difleksikan.',
+    long: 'Bisep membantu menekuk siku dan memutar lengan bawah. Melatihnya dengan variasi grip membuat lengan terlihat lebih tebal dan seimbang.',
+    exercises: [
+      E('Dumbbell Curl', 'curl', 'Pemula', '3 set', '10–12 rep',
+        'Gerakan dasar untuk membangun bisep dengan rentang gerak penuh.',
+        ['Berdiri tegak, pegang dumbbell di samping badan dengan telapak menghadap depan.', 'Tekuk siku dan angkat beban ke arah bahu.', 'Turunkan perlahan hingga lengan lurus.'],
+        ['Jaga siku tetap dekat dengan badan.', 'Jangan mengayun badan untuk mengangkat beban.'],
+        ['Biceps brachii', 'Brachialis']),
+      E('Hammer Curl', 'hammerCurl', 'Pemula', '3 set', '10–12 rep',
+        'Curl dengan grip netral untuk melatih bisep dan brachialis.',
+        ['Pegang dumbbell dengan telapak tangan saling berhadapan.', 'Tekuk siku dan angkat beban ke arah bahu.', 'Turunkan dengan kontrol.'],
+        ['Jaga pergelangan tangan tetap netral.', 'Gerakan ini bagus untuk menambah ketebalan lengan.'],
+        ['Brachialis', 'Biceps brachii', 'Brachioradialis']),
+      E('Preacher Curl', 'preacherCurl', 'Menengah', '3 set', '10–12 rep',
+        'Curl dengan lengan ditopang untuk mengisolasi bisep.',
+        ['Letakkan lengan atas di bantalan preacher, pegang barbell.', 'Tekuk siku dan angkat beban ke arah bahu.', 'Turunkan perlahan hingga lengan hampir lurus.'],
+        ['Jangan mengunci siku terlalu keras di bagian bawah.', 'Gunakan beban ringan agar tidak menghentak.'],
+        ['Biceps brachii', 'Brachialis']),
+      E('Concentration Curl', 'concentrationCurl', 'Menengah', '3 set', '10–12 rep',
+        'Curl sambil duduk untuk fokus penuh pada satu lengan.',
+        ['Duduk, condongkan badan, dan letakkan siku di paha bagian dalam.', 'Angkat dumbbell ke arah bahu.', 'Turunkan perlahan hingga lengan lurus.'],
+        ['Jaga punggung tetap lurus saat condong.', 'Fokus pada kontraksi puncak bisep.'],
+        ['Biceps brachii', 'Brachialis']),
+      E('Cable Curl', 'cableCurl', 'Pemula', '3 set', '12–15 rep',
+        'Curl dengan kabel yang menjaga tegangan otot sepanjang gerakan.',
+        ['Berdiri menghadap mesin kabel, pegang bar bawah.', 'Tekuk siku dan angkat bar ke arah dada.', 'Turunkan perlahan tanpa membiarkan beban menarikmu.'],
+        ['Jaga siku tetap di samping badan.', 'Jangan bersandar ke belakang.'],
+        ['Biceps brachii', 'Brachialis']),
+      E('Barbell Curl', 'barbellCurl', 'Pemula', '3 set', '10–12 rep',
+        'Curl dengan barbell untuk beban simetris dan pertumbuhan bisep yang merata.',
+        ['Berdiri tegak, pegang barbell dengan telapak menghadap depan.', 'Tekuk siku dan angkat bar ke arah dada.', 'Turunkan perlahan hingga lengan lurus.'],
+        ['Jaga siku tetap di samping badan.', 'Jangan mengayun badan atau menghentak bar.'],
+        ['Biceps brachii', 'Brachialis', 'Forearm']),
+      E('Incline Curl', 'inclineCurl', 'Menengah', '3 set', '10–12 rep',
+        'Curl sambil bersandar di bench miring untuk meregangkan bisep lebih panjang.',
+        ['Duduk di bench miring dan biarkan lengan menggantung lurus.', 'Tekuk siku dan angkat dumbbell ke arah bahu.', 'Turunkan perlahan hingga lengan kembali lurus.'],
+        ['Jangan mengangkat siku ke depan saat curl.', 'Gunakan beban lebih ringan karena posisi lebih sulit.'],
+        ['Biceps brachii (long head)', 'Brachialis']),
+      E('Chin-up', 'chinup', 'Mahir', '3 set', '5–10 rep',
+        'Pull-up dengan grip terbalik yang melibatkan bisep lebih banyak.',
+        ['Bergantung di bar dengan telapak tangan menghadap kamu.', 'Tarik tubuh ke atas hingga dagu melewati bar.', 'Turunkan perlahan hingga lengan lurus.'],
+        ['Jaga siku tetap dekat dengan badan.', 'Gunakan band bantuan jika belum mampu.'],
+        ['Biceps brachii', 'Latissimus dorsi', 'Brachialis']),
+    ]
+  },
+  {
+    id: 'trisep', name: 'Trisep', latin: 'Triceps Brachii', color: '#38bdf8',
+    desc: 'Lengan belakang yang kuat untuk mendorong.',
+    long: 'Trisep mencakup dua pertiga massa lengan atas. Melatihnya membuat lengan terlihat lebih besar dan meningkatkan kekuatan mendorong.',
+    exercises: [
+      E('Triceps Pushdown', 'pushdown', 'Pemula', '3 set', '12–15 rep',
+        'Isolasi trisep yang mudah dipelajari dan aman untuk pemula.',
+        ['Berdiri menghadap kabel, pegang tali atau bar dengan siku di samping badan.', 'Dorong beban ke bawah hingga lengan lurus.', 'Lepaskan perlahan kembali ke posisi awal.'],
+        ['Jangan menggerakkan siku ke depan atau ke belakang.', 'Jaga badan tetap tegak.'],
+        ['Triceps brachii']),
+      E('Overhead Extension', 'overheadExt', 'Menengah', '3 set', '10–12 rep',
+        'Ekstensi di atas kepala untuk meregangkan dan melatih trisep panjang.',
+        ['Pegang dumbbell dengan kedua tangan di atas kepala.', 'Tekuk siku dan turunkan beban ke belakang kepala.', 'Luruskan lengan kembali ke atas.'],
+        ['Jaga siku tetap mengarah ke depan.', 'Jangan membiarkan punggung melengkung.'],
+        ['Triceps brachii (long head)']),
+      E('Skull Crusher', 'skullCrusher', 'Menengah', '3 set', '10–12 rep',
+        'Ekstensi sambil berbaring untuk isolasi trisep yang intens.',
+        ['Berbaring di bench, pegang barbell di atas dada.', 'Tekuk siku dan turunkan bar ke arah dahi.', 'Luruskan lengan kembali tanpa menggerakkan lengan atas.'],
+        ['Gunakan spotter saat memakai beban berat.', 'Jaga siku tetap sejajar, jangan melebar.'],
+        ['Triceps brachii']),
+      E('Bench Dip', 'benchDip', 'Pemula', '3 set', '10–15 rep',
+        'Dip dengan tangan di bangku untuk melatih trisep dan bahu.',
+        ['Letakkan tangan di tepi bangku, kaki lurus ke depan.', 'Turunkan tubuh dengan menekuk siku ke belakang.', 'Dorong kembali ke atas.'],
+        ['Jangan turun terlalu dalam jika bahu terasa sakit.', 'Jaga punggung tetap dekat dengan bangku.'],
+        ['Triceps brachii', 'Deltoid anterior']),
+      E('Kickback', 'kickback', 'Pemula', '3 set', '12–15 rep',
+        'Mengisolasi trisep dengan lengan ditekuk ke belakang.',
+        ['Condongkan badan, letakkan satu tangan di bangku.', 'Angkat lengan atas sejajar badan dengan siku ditekuk.', 'Luruskan lengan ke belakang, lalu tekuk kembali.'],
+        ['Jaga lengan atas tetap diam sepanjang gerakan.', 'Gunakan beban ringan dan fokus pada kontraksi.'],
+        ['Triceps brachii']),
+      E('Triceps Dip', 'tricepsDip', 'Menengah', '3 set', '8–12 rep',
+        'Dip dengan tubuh tegak untuk menekankan kerja trisep.',
+        ['Pegang bar paralel dan angkat tubuh dengan lengan lurus.', 'Turunkan tubuh dengan siku menekuk ke belakang.', 'Dorong kembali ke atas hingga lengan hampir lurus.'],
+        ['Jaga badan tetap tegak, jangan condong ke depan.', 'Turun secukupnya agar siku tidak terasa nyeri.'],
+        ['Triceps brachii', 'Deltoid anterior', 'Pectoralis minor']),
+      E('Diamond Push-up', 'diamondPushup', 'Menengah', '3 set', '10–15 rep',
+        'Push-up dengan tangan rapat membentuk segitiga untuk beban lebih besar pada trisep.',
+        ['Letakkan tangan di bawah dada dengan ibu jari dan jari telunjuk menyentuh.', 'Turunkan dada dengan siku tetap dekat badan.', 'Dorong kembali ke atas.'],
+        ['Jaga siku tetap rapat, jangan melebar.', 'Lakukan dengan lutut di lantai jika terlalu berat.'],
+        ['Triceps brachii', 'Pectoralis major', 'Deltoid anterior']),
+      E('Cable Overhead Extension', 'cableOverheadExt', 'Menengah', '3 set', '12–15 rep',
+        'Ekstensi trisep di atas kepala dengan kabel untuk tegangan yang konsisten.',
+        ['Berdiri membelakangi mesin, pegang tali di belakang kepala.', 'Luruskan lengan ke atas hingga hampir penuh.', 'Tekuk siku perlahan hingga tangan kembali di belakang kepala.'],
+        ['Jaga siku tetap menghadap depan.', 'Jangan melengkungkan punggung saat mendorong.'],
+        ['Triceps brachii (long head)', 'Triceps lateral']),
+    ]
+  },
+  {
+    id: 'bokong', name: 'Bokong', latin: 'Gluteus Maximus', color: '#fb7185',
+    desc: 'Bokong kuat untuk postur, tenaga, dan bentuk tubuh.',
+    long: 'Otot gluteus adalah salah satu otot terbesar dan terkuat di tubuh. Melatihnya membantu postur, mengurangi nyeri punggung, dan meningkatkan tenaga saat berlari atau melompat.',
+    exercises: [
+      E('Hip Thrust', 'hipThrust', 'Menengah', '3 set', '10–12 rep',
+        'Gerakan terbaik untuk melatih gluteus dengan beban progresif.',
+        ['Sandarkan punggung atas di bench, kaki menapak, barbell di pinggul.', 'Dorong pinggul ke atas hingga badan dan paha membentuk garis lurus.', 'Tahan sebentar, lalu turunkan perlahan.'],
+        ['Jangan melengkungkan punggung bawah di posisi atas.', 'Jaga dagu sedikit menunduk.'],
+        ['Gluteus maximus', 'Hamstring']),
+      E('Glute Bridge', 'gluteBridge', 'Pemula', '3 set', '15 rep',
+        'Versi lantai dari hip thrust tanpa beban.',
+        ['Berbaring telentang, lutut ditekuk, kaki menapak.', 'Angkat pinggul hingga badan dan paha membentuk garis lurus.', 'Tahan sebentar, lalu turunkan perlahan.'],
+        ['Kencangkan bokong di posisi atas.', 'Jangan mendorong dengan punggung bawah.'],
+        ['Gluteus maximus', 'Hamstring']),
+      E('Cable Kickback', 'gluteKickback', 'Pemula', '3 set', '12 per kaki',
+        'Menendang ke belakang dengan kabel untuk isolasi bokong.',
+        ['Pasang ankle strap, berdiri menghadap mesin.', 'Tendang satu kaki ke belakang dengan lutut sedikit ditekuk.', 'Kembalikan perlahan tanpa menyentuh lantai.'],
+        ['Jaga badan tetap stabil, jangan mencondongkan badan berlebihan.', 'Fokus pada kontraksi bokong, bukan ayunan kaki.'],
+        ['Gluteus maximus', 'Hamstring']),
+      E('Bulgarian Split Squat', 'bulgarian', 'Mahir', '3 set', '8–10 per kaki',
+        'Squat satu kaki dengan kaki belakang di bangku untuk kekuatan dan keseimbangan.',
+        ['Letakkan kaki belakang di bangku, kaki depan menapak.', 'Turunkan badan dengan menekuk lutut depan.', 'Dorong kembali ke atas melalui kaki depan.'],
+        ['Mulai tanpa beban untuk melatih keseimbangan.', 'Jaga lutut depan tetap sejajar dengan jari kaki.'],
+        ['Gluteus maximus', 'Quadriceps', 'Hamstring']),
+      E('Sumo Squat', 'sumoSquat', 'Pemula', '3 set', '12–15 rep',
+        'Squat dengan kaki lebar untuk menargetkan bokong dan paha dalam.',
+        ['Berdiri dengan kaki lebar, jari kaki menghadap keluar.', 'Pegang dumbbell di depan badan, turunkan pinggul.', 'Dorong lantai dan kembali berdiri.'],
+        ['Jaga punggung lurus dan dada terbuka.', 'Dorong lutut ke arah luar, bukan ke dalam.'],
+        ['Gluteus maximus', 'Adductor', 'Quadriceps']),
+      E('Cable Pull-Through', 'pullThrough', 'Menengah', '3 set', '12–15 rep',
+        'Menarik kabel dari belakang sambil hinge untuk melatih bokong dan hamstring.',
+        ['Berdiri membelakangi mesin, pegang tali di antara kaki.', 'Dorong pinggul ke belakang dengan punggung lurus.', 'Dorong pinggul ke depan dan berdiri sambil menarik tali.'],
+        ['Gerakan berasal dari pinggul, bukan lutut.', 'Kencangkan bokong di posisi atas.'],
+        ['Gluteus maximus', 'Hamstring', 'Erector spinae']),
+      E('Hip Abduction', 'hipAbduction', 'Pemula', '3 set', '15 per kaki',
+        'Mengangkat kaki ke samping untuk melatih gluteus medius dan stabilitas pinggul.',
+        ['Berdiri tegak dengan ankle strap terpasang.', 'Angkat satu kaki ke samping dengan lutut lurus.', 'Turunkan perlahan dan ulangi sisi lain.'],
+        ['Jaga badan tetap tegak, jangan mencondongkan badan.', 'Gunakan gerakan kecil yang terkontrol.'],
+        ['Gluteus medius', 'Gluteus minimus', 'Tensor fasciae latae']),
+      E('Good Morning', 'goodMorning', 'Menengah', '3 set', '10–12 rep',
+        'Hinge dengan beban di punggung untuk melatih bokong, hamstring, dan punggung bawah.',
+        ['Berdiri dengan kaki selebar bahu dan beban di atas punggung.', 'Dorong pinggul ke belakang sambil menjaga punggung lurus.', 'Rasakan hamstring meregang, lalu berdiri kembali.'],
+        ['Gunakan beban ringan dan utamakan form.', 'Jangan membulatkan punggung saat turun.'],
+        ['Hamstring', 'Gluteus maximus', 'Erector spinae']),
+    ]
+  },
+  {
+    id: 'lengan-bawah', name: 'Lengan Bawah', latin: 'Forearm & Grip', color: '#94a3b8',
+    desc: 'Cengkeraman kuat dan lengan bawah yang seimbang.',
+    long: 'Lengan bawah sering terlewat, padahal cengkeraman yang kuat mendukung semua angkatan. Melatihnya juga membuat pergelangan lebih stabil dan mengurangi risiko cedera.',
+    exercises: [
+      E('Wrist Curl', 'wristCurl', 'Pemula', '3 set', '15–20 rep',
+        'Melatih fleksor pergelangan untuk cengkeraman yang lebih kuat.',
+        ['Duduk dengan lengan bawah di paha, telapak tangan menghadap ke atas.', 'Tekuk pergelangan tangan ke atas dengan dumbbell.', 'Turunkan perlahan hingga jari-jari menggulung.'],
+        ['Gunakan beban ringan dan gerakan kecil.', 'Jangan menggerakkan lengan bawah dari paha.'],
+        ['Fleksor pergelangan', 'Brachioradialis']),
+      E('Reverse Wrist Curl', 'reverseWristCurl', 'Pemula', '3 set', '15–20 rep',
+        'Melatih ekstensor pergelangan untuk keseimbangan lengan bawah.',
+        ['Duduk dengan lengan bawah di paha, telapak tangan menghadap ke bawah.', 'Angkat pergelangan tangan ke atas.', 'Turunkan perlahan dengan kontrol.'],
+        ['Gunakan beban lebih ringan daripada wrist curl.', 'Jaga gerakan tetap kecil dan terkontrol.'],
+        ['Ekstensor pergelangan']),
+      E('Reverse Curl', 'reverseCurl', 'Menengah', '3 set', '10–12 rep',
+        'Curl dengan telapak menghadap ke bawah untuk melatih brachioradialis.',
+        ['Pegang barbell dengan telapak tangan menghadap ke bawah.', 'Tekuk siku dan angkat beban ke arah bahu.', 'Turunkan perlahan hingga lengan lurus.'],
+        ['Jaga pergelangan tangan tetap lurus.', 'Gunakan beban lebih ringan dibanding curl biasa.'],
+        ['Brachioradialis', 'Ekstensor pergelangan']),
+      E('Farmer Carry', 'farmerCarry', 'Pemula', '3 set', '30 detik',
+        'Berjalan sambil membawa beban berat untuk melatih cengkeraman dan inti tubuh.',
+        ['Pegang dumbbell berat di kedua tangan, berdiri tegak.', 'Berjalan dengan langkah pendek sambil menjaga postur.', 'Letakkan beban dengan hati-hati setelah selesai.'],
+        ['Jangan membungkuk atau mengangkat bahu.', 'Pilih beban yang menantang tapi masih bisa dibawa 30 detik.'],
+        ['Forearm', 'Trapezius', 'Inti tubuh']),
+      E('Dead Hang', 'deadHang', 'Menengah', '3 set', '20–40 detik',
+        'Bergantung di bar untuk melatih cengkeraman dan mobilitas bahu.',
+        ['Pegang bar dengan kedua tangan selebar bahu.', 'Bergantung dengan lengan lurus dan bahu aktif.', 'Tahan sesuai kemampuan, lalu turun perlahan.'],
+        ['Jangan bergantung dengan bahu yang pasif sepenuhnya.', 'Gunakan bantuan kaki jika belum kuat.'],
+        ['Forearm', 'Latissimus', 'Bahu']),
+      E('Behind-the-Back Wrist Curl', 'behindWristCurl', 'Menengah', '3 set', '15–20 rep',
+        'Wrist curl dengan beban di belakang punggung untuk isolasi fleksor pergelangan.',
+        ['Berdiri memegang dumbbell di belakang punggung, telapak menghadap ke belakang.', 'Tekuk pergelangan tangan untuk mengangkat beban.', 'Turunkan perlahan dengan rentang kecil.'],
+        ['Jaga siku tetap dekat badan.', 'Gunakan beban ringan dan gerakan terkontrol.'],
+        ['Fleksor pergelangan', 'Brachioradialis']),
+      E('Cable Wrist Curl', 'cableWristCurl', 'Pemula', '3 set', '15–20 rep',
+        'Wrist curl dengan kabel yang menjaga tegangan pada lengan bawah sepanjang gerakan.',
+        ['Duduk menghadap mesin, letakkan lengan bawah di paha.', 'Tekuk pergelangan tangan ke atas melawan tarikan kabel.', 'Kembalikan perlahan hingga jari-jari menggulung.'],
+        ['Jangan menggerakkan lengan bawah dari paha.', 'Fokus pada rentang gerak penuh, bukan beban berat.'],
+        ['Fleksor pergelangan', 'Forearm']),
+      E('Reverse Preacher Curl', 'reversePreacherCurl', 'Menengah', '3 set', '10–12 rep',
+        'Curl dengan grip terbalik di bantalan preacher untuk melatih brachioradialis.',
+        ['Letakkan lengan atas di bantalan preacher dengan telapak menghadap ke bawah.', 'Tekuk siku dan angkat bar ke arah bahu.', 'Turunkan perlahan hingga lengan hampir lurus.'],
+        ['Jaga pergelangan tangan tetap lurus, jangan tertekuk.', 'Gunakan beban lebih ringan dibanding curl biasa.'],
+        ['Brachioradialis', 'Ekstensor pergelangan', 'Biceps']),
+    ]
+  },
+  {
+    id: 'betis', name: 'Betis', latin: 'Gastrocnemius & Soleus', color: '#4ade80',
+    desc: 'Betis kuat untuk lompatan, lari, dan kaki yang seimbang.',
+    long: 'Betis terdiri dari gastrocnemius dan soleus. Melatihnya membantu lompatan, lari, dan mencegah cedera pergelangan kaki. Jangan biarkan betis tertinggal.',
+    exercises: [
+      E('Standing Calf Raise', 'calfRaise', 'Pemula', '3 set', '15–20 rep',
+        'Gerakan dasar untuk melatih gastrocnemius.',
+        ['Berdiri dengan ujung kaki di tepi anak tangga.', 'Angkat tumit setinggi mungkin.', 'Turunkan perlahan hingga tumit meregang ke bawah.'],
+        ['Tahan sebentar di posisi atas.', 'Jangan mengayun untuk mendapatkan momentum.'],
+        ['Gastrocnemius', 'Soleus']),
+      E('Seated Calf Raise', 'seatedCalf', 'Pemula', '3 set', '15–20 rep',
+        'Duduk dengan beban di lutut untuk menargetkan soleus.',
+        ['Duduk di mesin dengan bantalan di atas lutut.', 'Angkat tumit setinggi mungkin.', 'Turunkan perlahan hingga tumit meregang.'],
+        ['Jaga lutut tetap di bawah bantalan.', 'Gerakan penuh lebih penting daripada beban berat.'],
+        ['Soleus', 'Gastrocnemius']),
+      E('Donkey Calf Raise', 'donkeyCalf', 'Menengah', '3 set', '15 rep',
+        'Calf raise dengan badan membungkuk untuk rentang gerak lebih panjang.',
+        ['Letakkan tangan di bangku, badan membungkuk.', 'Angkat tumit setinggi mungkin.', 'Turunkan perlahan hingga betis meregang.'],
+        ['Jaga punggung tetap lurus.', 'Gunakan tumpuan yang stabil.'],
+        ['Gastrocnemius', 'Soleus']),
+      E('Jump Rope', 'jumpRope', 'Pemula', '3 set', '60 detik',
+        'Kardio ringan yang juga melatih betis dan koordinasi.',
+        ['Pegang tali di samping badan, siku dekat badan.', 'Lompat ringan saat tali melewati kaki.', 'Mendarat dengan ujung kaki dan lutut sedikit ditekuk.'],
+        ['Lompatan cukup rendah, jangan terlalu tinggi.', 'Jaga ritme dan pernapasan.'],
+        ['Gastrocnemius', 'Soleus', 'Inti tubuh']),
+      E('Single-Leg Calf Raise', 'singleCalf', 'Menengah', '3 set', '12 per kaki',
+        'Calf raise satu kaki untuk memperbaiki ketidakseimbangan.',
+        ['Berdiri dengan satu kaki di tepi anak tangga.', 'Angkat tumit setinggi mungkin.', 'Turunkan perlahan dan ulangi sisi lain.'],
+        ['Pegang sesuatu untuk keseimbangan jika perlu.', 'Jangan memantul di bagian bawah.'],
+        ['Gastrocnemius', 'Soleus']),
+      E('Leg Press Calf Raise', 'legPressCalf', 'Pemula', '3 set', '15–20 rep',
+        'Mendorong platform dengan ujung kaki untuk melatih betis dengan beban mesin.',
+        ['Duduk di leg press dengan ujung kaki di platform.', 'Dorong platform menjauh dengan mengangkat tumit.', 'Turunkan perlahan hingga betis meregang.'],
+        ['Jangan mengunci lutut saat mendorong.', 'Letakkan sebagian besar kaki di platform, tumit menggantung.'],
+        ['Gastrocnemius', 'Soleus']),
+      E('Dumbbell Calf Raise', 'dbCalfRaise', 'Pemula', '3 set', '15–20 rep',
+        'Calf raise sambil memegang dumbbell untuk menambah beban tanpa mesin.',
+        ['Berdiri dengan ujung kaki di anak tangga, pegang dumbbell.', 'Angkat tumit setinggi mungkin.', 'Turunkan perlahan hingga tumit meregang ke bawah.'],
+        ['Tahan di posisi atas selama satu detik.', 'Jaga badan tegak, jangan membungkuk.'],
+        ['Gastrocnemius', 'Soleus']),
+      E('Tibialis Raise', 'tibialisRaise', 'Pemula', '3 set', '15–20 rep',
+        'Mengangkat ujung kaki untuk melatih tibialis depan dan keseimbangan pergelangan.',
+        ['Berdiri dengan tumit di lantai dan punggung bersandar di dinding.', 'Angkat ujung kaki setinggi mungkin.', 'Turunkan perlahan hingga telapak kembali datar.'],
+        ['Gerakan kecil sudah cukup; fokus pada kontrol.', 'Jangan mengangkat tumit dari lantai.'],
+        ['Tibialis anterior', 'Ekstensor kaki']),
+    ]
+  },
+];
+
+/* ============================================================
+   ANIMATION ENGINE — stickman rig
+   ============================================================ */
+const NS = 'http://www.w3.org/2000/svg';
+const TAU = Math.PI * 2;
+const TORSO = 55, UPPER = 28, FORE = 28, THIGH = 36, SHIN = 36, HAND = 7;
+const rad = d => d * Math.PI / 180;
+const lerp = (a, b, t) => a + (b - a) * t;
+const add = (p, q) => ({ x: p.x + q.x, y: p.y + q.y });
+const dir = (a, len = 1) => ({ x: Math.sin(rad(a)) * len, y: Math.cos(rad(a)) * len });
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function basePose(view) {
+  return view === 'front'
+    ? { hipX: 100, hipY: 138, torso: 0, armL: [-12, -12], armR: [12, 12], legL: [-5, -2], legR: [5, 2], footL: -90, footR: 90, wristL: 0, wristR: 0, shrug: 0 }
+    : { hipX: 95, hipY: 138, torso: 0, armL: [0, 0], armR: [0, 0], legL: [0, 0], legR: [0, 0], footL: 90, footR: 90, wristL: 0, wristR: 0, shrug: 0 };
+}
+function pose(view, o) { return Object.assign(basePose(view), o || {}); }
+function mixPose(a, b, t) {
+  const out = {};
+  ['hipX', 'hipY', 'torso', 'footL', 'footR', 'wristL', 'wristR', 'shrug'].forEach(k => out[k] = lerp(a[k], b[k], t));
+  ['armL', 'armR', 'legL', 'legR'].forEach(k => out[k] = [lerp(a[k][0], b[k][0], t), lerp(a[k][1], b[k][1], t)]);
+  return out;
+}
+/* Dua sudut lengan agar ujung tangan menyentuh target (mis. bar). */
+function armIK(sx, sy, tx, ty, prefer) {
+  const L1 = UPPER, L2 = FORE + HAND;
+  const dx = tx - sx, dy = ty - sy;
+  const d = Math.max(4, Math.min(Math.hypot(dx, dy), L1 + L2 - 0.4));
+  const base = Math.atan2(dx, dy);
+  const cosA = (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d);
+  const alpha = Math.acos(Math.max(-1, Math.min(1, cosA)));
+  const e1 = { x: sx + Math.sin(base + alpha) * L1, y: sy + Math.cos(base + alpha) * L1 };
+  const e2 = { x: sx + Math.sin(base - alpha) * L1, y: sy + Math.cos(base - alpha) * L1 };
+  const elbow = prefer === 'low' ? (e1.y > e2.y ? e1 : e2) : (Math.abs(e1.x - 100) > Math.abs(e2.x - 100) ? e1 : e2);
+  return [
+    Math.atan2(elbow.x - sx, elbow.y - sy) * 180 / Math.PI,
+    Math.atan2(tx - elbow.x, ty - elbow.y) * 180 / Math.PI
+  ];
+}
+
+const PATTERNS = {};
+function P(id, view, A, B, opts) {
+  const a = pose(view, A), b = pose(view, B);
+  const o = opts || {};
+  PATTERNS[id] = {
+    view,
+    equip: o.equip || 'none',
+    scene: o.scene || 'floor',
+    follow: !!o.follow,
+    duration: o.duration || 2.8,
+    cable: o.cable || null,
+    cable2: o.cable2 || null,
+    ankleCable: !!o.ankleCable,
+    fn: phase => mixPose(a, b, 0.5 - 0.5 * Math.cos(phase))
+  };
+}
+
+/* --- Bahu --- */
+P('overheadPress', 'front', { armL: [-60, -170], armR: [60, 170] }, { armL: [-172, -172], armR: [172, 172] }, { equip: 'dumbbell', duration: 3 });
+P('arnoldPress', 'front', { armL: [-72, -150], armR: [72, 150] }, { armL: [-172, -172], armR: [172, 172] }, { equip: 'dumbbell', duration: 3.1 });
+P('lateralRaise', 'front', {}, { armL: [-88, -92], armR: [88, 92] }, { equip: 'dumbbell', duration: 2.8 });
+P('frontRaise', 'side', {}, { armL: [85, 85], armR: [85, 85] }, { equip: 'dumbbell', duration: 2.8 });
+P('uprightRow', 'front', {}, { armL: [-75, -160], armR: [75, 160] }, { equip: 'barbell', duration: 2.8 });
+P('rearDeltFly', 'front', { armL: [-30, -18], armR: [30, 18] }, { armL: [-82, -78], armR: [82, 78] }, { equip: 'dumbbell', duration: 2.9 });
+P('barbellPress', 'front', { armL: [-58, -168], armR: [58, 168] }, { armL: [-172, -172], armR: [172, 172] }, { equip: 'barbell', duration: 3 });
+P('shrug', 'front', { armL: [-8, -8], armR: [8, 8], shrug: 0 }, { armL: [-8, -8], armR: [8, 8], shrug: 9 }, { equip: 'dumbbell', duration: 2.4 });
+
+/* --- Punggung --- */
+P('pullup', 'front', { hipY: 155, armL: [-168, -168], armR: [168, 168], legL: [-8, -6], legR: [8, 6] },
+  { hipY: 130, armL: [-120, 160], armR: [120, -160], legL: [-16, -12], legR: [16, 12] }, { scene: 'pullup', duration: 3.2 });
+P('pulldown', 'front', { armL: [-150, -170], armR: [150, 170] }, { armL: [-18, -160], armR: [18, 160] },
+  { equip: 'barCable', cable: { x: 100, y: 18 }, duration: 3 });
+P('seatedRow', 'side', { hipY: 150, torso: -5, legL: [85, 5], legR: [85, 5], armL: [80, 80], armR: [80, 80] },
+  { hipY: 150, torso: -5, legL: [85, 5], legR: [85, 5], armL: [-15, 75], armR: [-15, 75] },
+  { equip: 'cable', cable: { x: 192, y: 100 }, scene: 'benchSeat', duration: 2.9 });
+P('bentRow', 'side', { torso: 65, legL: [-4, 4], legR: [-4, 4] }, { torso: 65, legL: [-4, 4], legR: [-4, 4], armL: [-30, 70], armR: [-30, 70] }, { equip: 'barbell', duration: 2.9 });
+P('facePull', 'side', {}, { armL: [20, -120], armR: [20, -120] }, { equip: 'cable', cable: { x: 188, y: 40 }, duration: 2.8 });
+P('oneArmRow', 'side', { hipX: 95, hipY: 145, torso: 62, legL: [-8, 6], legR: [10, -6], armL: [10, 10], armR: [0, 0] },
+  { hipX: 95, hipY: 145, torso: 62, legL: [-8, 6], legR: [10, -6], armL: [10, 10], armR: [-38, 122] }, { equip: 'dumbbellOne', duration: 2.7 });
+P('straightArmPulldown', 'side', { hipX: 95, hipY: 140, torso: 5, armL: [160, 160], armR: [160, 160] },
+  { hipX: 95, hipY: 140, torso: 5, armL: [55, 55], armR: [55, 55] }, { equip: 'cable', cable: { x: 150, y: 18 }, duration: 3 });
+P('chestRow', 'side', { hipX: 70, hipY: 165, torso: 60, legL: [80, 10], legR: [80, 10], armL: [0, 0], armR: [0, 0] },
+  { hipX: 70, hipY: 165, torso: 60, legL: [80, 10], legR: [80, 10], armL: [-30, 110], armR: [-30, 110] }, { equip: 'dumbbell', scene: 'incline', duration: 2.8 });
+
+/* --- Dada --- */
+P('pushup', 'side', { hipX: 88, hipY: 148, torso: 82, legL: [-62, -62], legR: [-62, -62], footL: 30, footR: 30 },
+  { hipX: 88, hipY: 158, torso: 82, armL: [-30, 40], armR: [-30, 40], legL: [-62, -62], legR: [-62, -62], footL: 30, footR: 30 }, { duration: 2.6 });
+P('benchPress', 'side', { hipX: 78, hipY: 150, torso: 90, armL: [180, 180], armR: [180, 180], legL: [55, 20], legR: [55, 20] },
+  { hipX: 78, hipY: 150, torso: 90, armL: [170, -12], armR: [170, -12], legL: [55, 20], legR: [55, 20] }, { equip: 'barbell', scene: 'bench', duration: 3 });
+P('inclinePress', 'side', { hipX: 66, hipY: 162, torso: 65, armL: [150, 150], armR: [150, 150], legL: [55, 20], legR: [55, 20] },
+  { hipX: 66, hipY: 162, torso: 65, armL: [140, -30], armR: [140, -30], legL: [55, 20], legR: [55, 20] }, { equip: 'dumbbell', scene: 'incline', duration: 3 });
+P('pullover', 'side', { hipX: 78, hipY: 150, torso: 90, armL: [60, 60], armR: [60, 60], legL: [55, 20], legR: [55, 20] },
+  { hipX: 78, hipY: 150, torso: 90, armL: [175, 175], armR: [175, 175], legL: [55, 20], legR: [55, 20] }, { equip: 'dumbbell', scene: 'bench', duration: 3.1 });
+P('chestDip', 'side', { hipY: 138, torso: 5, legL: [10, -8], legR: [10, -8] },
+  { hipY: 152, torso: 10, armL: [-25, 40], armR: [-25, 40], legL: [25, -15], legR: [25, -15] }, { scene: 'dip', duration: 2.7 });
+P('dbBenchPress', 'side', { hipX: 78, hipY: 150, torso: 90, armL: [180, 180], armR: [180, 180], legL: [55, 20], legR: [55, 20] },
+  { hipX: 78, hipY: 150, torso: 90, armL: [160, -15], armR: [160, -15], legL: [55, 20], legR: [55, 20] }, { equip: 'dumbbell', scene: 'bench', duration: 3 });
+P('cableFly', 'front', { hipY: 140, armL: [-88, -80], armR: [88, 80] },
+  { hipY: 140, armL: [-55, 120], armR: [55, -120] }, { equip: 'cable', cable: { x: 186, y: 18 }, cable2: { x: 14, y: 18 }, duration: 3 });
+P('declinePushup', 'side', { hipX: 90, hipY: 150, torso: 55, armL: [-25, 30], armR: [-25, 30], legL: [-85, -85], legR: [-85, -85], footL: 70, footR: 70 },
+  { hipX: 90, hipY: 150, torso: 60, armL: [-40, 55], armR: [-40, 55], legL: [-85, -85], legR: [-85, -85], footL: 70, footR: 70 }, { scene: 'decline', duration: 2.7 });
+
+/* --- Perut --- */
+P('crunch', 'side', { hipX: 78, hipY: 170, torso: 100, legL: [60, -60], legR: [60, -60], armL: [175, 175], armR: [175, 175] },
+  { hipX: 78, hipY: 170, torso: 55, legL: [60, -60], legR: [60, -60], armL: [175, 175], armR: [175, 175] }, { duration: 2.8 });
+P('plank', 'side', { hipX: 88, hipY: 150, torso: 82, armL: [0, 0], armR: [0, 0], legL: [-62, -62], legR: [-62, -62], footL: 30, footR: 30 },
+  { hipX: 88, hipY: 147, torso: 82, armL: [-4, 4], armR: [-4, 4], legL: [-62, -62], legR: [-62, -62], footL: 30, footR: 30 }, { duration: 3.6 });
+P('legRaise', 'side', { hipX: 100, hipY: 172, torso: 90, armL: [-90, -90], armR: [-90, -90], legL: [-90, -90], legR: [-90, -90] },
+  { hipX: 100, hipY: 172, torso: 90, armL: [-90, -90], armR: [-90, -90], legL: [-150, -150], legR: [-150, -150] }, { duration: 3 });
+P('hollow', 'side', { hipX: 78, hipY: 172, torso: 90, armL: [90, 90], armR: [90, 90], legL: [-100, -100], legR: [-100, -100] },
+  { hipX: 78, hipY: 170, torso: 86, armL: [86, 86], armR: [86, 86], legL: [-106, -106], legR: [-106, -106] }, { duration: 3.4 });
+P('russianTwist', 'front', { hipY: 155, torso: -22, armL: [-20, 60], armR: [20, -60], legL: [-70, -20], legR: [70, 20] },
+  { hipY: 155, torso: 22, armL: [-20, 60], armR: [20, -60], legL: [-70, -20], legR: [70, 20] }, { equip: 'ball', follow: true, duration: 3 });
+P('cableCrunch', 'side', { hipX: 92, hipY: 168, torso: 5, legL: [25, -80], legR: [25, -80], armL: [175, 175], armR: [175, 175] },
+  { hipX: 92, hipY: 168, torso: 55, legL: [25, -80], legR: [25, -80], armL: [175, 175], armR: [175, 175] }, { equip: 'cable', cable: { x: 100, y: 12 }, duration: 3 });
+P('hangingKneeRaise', 'side', { hipX: 95, hipY: 160, torso: 0, armL: [178, 178], armR: [178, 178], legL: [0, 0], legR: [0, 0] },
+  { hipX: 95, hipY: 160, torso: 0, armL: [176, 176], armR: [176, 176], legL: [95, 55], legR: [95, 55] }, { scene: 'pullup', duration: 3.2 });
+P('mountainClimber', 'side', { hipX: 88, hipY: 152, torso: 80, armL: [-30, 40], armR: [-30, 40], legL: [-60, -60], legR: [-60, -60], footL: 30, footR: 30 },
+  { hipX: 88, hipY: 152, torso: 80, armL: [-30, 40], armR: [-30, 40], legL: [-60, -60], legR: [-60, -60], footL: 30, footR: 30 }, { duration: 1.9 });
+PATTERNS.mountainClimber.fn = phase => {
+  const s = Math.sin(phase);
+  const r = Math.max(0, s), l = Math.max(0, -s);
+  return pose('side', {
+    hipX: 88, hipY: 152 - 2 * Math.abs(s), torso: 80,
+    armL: [-30, 40], armR: [-30, 40],
+    legL: [lerp(-60, 92, l), lerp(-60, 12, l)],
+    legR: [lerp(-60, 92, r), lerp(-60, 12, r)],
+    footL: lerp(30, 80, l), footR: lerp(30, 80, r)
+  });
+};
+
+/* --- Kaki --- */
+P('squat', 'side', {}, { hipY: 158, torso: 30, armL: [85, 85], armR: [85, 85], legL: [60, -30], legR: [60, -30] }, { duration: 3 });
+P('lunge', 'side', {}, { hipY: 150, torso: 10, legL: [-35, -5], legR: [55, -20] }, { equip: 'dumbbell', duration: 3 });
+P('bulgarian', 'side', {}, { hipY: 150, torso: 15, legL: [-40, -80], legR: [55, -20] }, { equip: 'dumbbell', scene: 'benchLow', duration: 3 });
+P('legPress', 'side', { hipX: 72, hipY: 150, torso: 60, legL: [60, 20], legR: [60, 20], armL: [20, 20], armR: [20, 20] },
+  { hipX: 72, hipY: 150, torso: 60, legL: [80, 80], legR: [80, 80], armL: [20, 20], armR: [20, 20] }, { scene: 'legPress', duration: 3 });
+P('rdl', 'side', {}, { hipY: 142, torso: 65, legL: [-8, 8], legR: [-8, 8] }, { equip: 'barbell', duration: 3.2 });
+P('legExtension', 'side', { hipX: 80, hipY: 150, legL: [85, 0], legR: [85, 0], armL: [20, 20], armR: [20, 20] },
+  { hipX: 80, hipY: 150, legL: [85, 85], legR: [85, 85], armL: [20, 20], armR: [20, 20] }, { scene: 'legExt', duration: 2.8 });
+P('gobletSquat', 'front', { hipY: 138, legL: [-10, -2], legR: [10, 2], armL: [-22, 122], armR: [22, -122] },
+  { hipY: 158, legL: [-32, 22], legR: [32, -22], armL: [-22, 122], armR: [22, -122] }, { equip: 'dumbbellOne', duration: 3 });
+P('stepUp', 'side', { hipX: 64, hipY: 138, torso: 6, armL: [-18, -18], armR: [18, 18], legL: [0, 0], legR: [0, 0] },
+  { hipX: 116, hipY: 104, torso: 10, armL: [45, 45], armR: [-30, -30], legL: [-25, 15], legR: [4, 4] }, { scene: 'box', duration: 3 });
+P('legCurl', 'side', { hipX: 104, hipY: 150, torso: -90, armL: [70, 70], armR: [70, 70], legL: [90, 90], legR: [90, 90], footL: 90, footR: 90 },
+  { hipX: 104, hipY: 150, torso: -90, armL: [70, 70], armR: [70, 70], legL: [90, 175], legR: [90, 175], footL: 90, footR: 90 }, { scene: 'bench', duration: 2.6 });
+
+/* --- Bisep --- */
+P('curl', 'front', {}, { armL: [-20, -145], armR: [20, 145] }, { equip: 'dumbbell', duration: 2.6 });
+P('hammerCurl', 'front', { armL: [-14, -14], armR: [14, 14] }, { armL: [-26, -152], armR: [26, 152] }, { equip: 'dumbbell', duration: 2.6 });
+P('cableCurl', 'front', {}, { armL: [-20, -145], armR: [20, 145] }, { equip: 'cable', cable: { x: 100, y: 222 }, duration: 2.6 });
+P('reverseCurl', 'front', {}, { armL: [-20, -145], armR: [20, 145] }, { equip: 'barbell', duration: 2.7 });
+P('preacherCurl', 'side', { hipX: 85, hipY: 145, torso: 10, armL: [60, 60], armR: [60, 60], legL: [85, 5], legR: [85, 5] },
+  { hipX: 85, hipY: 145, torso: 10, armL: [60, 160], armR: [60, 160], legL: [85, 5], legR: [85, 5] }, { equip: 'barbell', scene: 'preacher', duration: 2.7 });
+P('concentrationCurl', 'side', { hipX: 85, hipY: 150, torso: 50, armL: [20, 20], armR: [20, 20], legL: [85, 5], legR: [85, 5] },
+  { hipX: 85, hipY: 150, torso: 50, armL: [20, 140], armR: [20, 140], legL: [85, 5], legR: [85, 5] }, { equip: 'dumbbell', scene: 'benchSeat', duration: 2.7 });
+P('barbellCurl', 'front', { armL: [-12, -12], armR: [12, 12] }, { armL: [-22, -160], armR: [22, 160] }, { equip: 'barbell', duration: 2.7 });
+P('inclineCurl', 'side', { hipX: 66, hipY: 164, torso: 65, legL: [55, 20], legR: [55, 20], armL: [0, 0], armR: [0, 0] },
+  { hipX: 66, hipY: 164, torso: 65, legL: [55, 20], legR: [55, 20], armL: [0, 130], armR: [0, 130] }, { equip: 'dumbbell', scene: 'incline', duration: 2.9 });
+P('chinup', 'front', { hipY: 154, armL: [-155, -155], armR: [155, 155], legL: [-6, -4], legR: [6, 4] },
+  { hipY: 122, armL: [-155, -155], armR: [155, 155], legL: [-14, -8], legR: [14, 8] }, { scene: 'pullup', duration: 3.4 });
+PATTERNS.chinup.fn = phase => {
+  const t = 0.5 - 0.5 * Math.cos(phase);
+  const hipY = lerp(154, 122, t);
+  const p = pose('front', {
+    hipY,
+    legL: [lerp(-6, -16, t), lerp(-4, -9, t)],
+    legR: [lerp(6, 16, t), lerp(4, 9, t)]
+  });
+  p.armL = armIK(92, hipY - TORSO, 88, 38, 'low');
+  p.armR = armIK(108, hipY - TORSO, 112, 38, 'low');
+  return p;
+};
+
+/* --- Trisep --- */
+P('pushdown', 'side', { armL: [0, 80], armR: [0, 80] }, { armL: [0, 0], armR: [0, 0] }, { equip: 'cable', cable: { x: 150, y: 20 }, duration: 2.5 });
+P('overheadExt', 'side', { armL: [175, -60], armR: [175, -60] }, { armL: [175, 175], armR: [175, 175] }, { equip: 'dumbbell', duration: 2.7 });
+P('skullCrusher', 'side', { hipX: 78, hipY: 150, torso: 90, armL: [180, -50], armR: [180, -50], legL: [55, 20], legR: [55, 20] },
+  { hipX: 78, hipY: 150, torso: 90, armL: [180, 180], armR: [180, 180], legL: [55, 20], legR: [55, 20] }, { equip: 'barbell', scene: 'bench', duration: 2.6 });
+P('benchDip', 'side', { hipX: 100, hipY: 145, torso: 20, armL: [-15, -15], armR: [-15, -15], legL: [65, 10], legR: [65, 10] },
+  { hipX: 100, hipY: 157, torso: 20, armL: [-40, 30], armR: [-40, 30], legL: [70, 15], legR: [70, 15] }, { scene: 'benchDip', duration: 2.7 });
+P('kickback', 'side', { hipX: 90, hipY: 140, torso: 60, armL: [-30, 0], armR: [-30, 0], legL: [-5, 5], legR: [-5, 5] },
+  { hipX: 90, hipY: 140, torso: 60, armL: [-30, -100], armR: [-30, -100], legL: [-5, 5], legR: [-5, 5] }, { equip: 'dumbbell', duration: 2.6 });
+P('tricepsDip', 'side', { hipY: 136, torso: 2, armL: [-8, 5], armR: [-8, 5], legL: [35, -100], legR: [35, -100], footL: 20, footR: 20 },
+  { hipY: 152, torso: 2, armL: [-30, 55], armR: [-30, 55], legL: [35, -100], legR: [35, -100], footL: 20, footR: 20 }, { scene: 'dip', duration: 2.7 });
+P('diamondPushup', 'side', { hipX: 88, hipY: 148, torso: 82, armL: [-12, 18], armR: [-12, 18], legL: [-62, -62], legR: [-62, -62], footL: 30, footR: 30 },
+  { hipX: 88, hipY: 158, torso: 82, armL: [-22, 62], armR: [-22, 62], legL: [-62, -62], legR: [-62, -62], footL: 30, footR: 30 }, { duration: 2.6 });
+P('cableOverheadExt', 'side', { hipX: 95, hipY: 140, torso: 0, armL: [175, -55], armR: [175, -55] },
+  { hipX: 95, hipY: 140, torso: 0, armL: [175, 178], armR: [175, 178] }, { equip: 'cable', cable: { x: 185, y: 22 }, duration: 2.8 });
+
+/* --- Bokong --- */
+P('hipThrust', 'side', { hipX: 95, hipY: 162, torso: -55, armL: [-40, -40], armR: [-40, -40], legL: [110, 20], legR: [110, 20] },
+  { hipX: 95, hipY: 142, torso: -80, armL: [-40, -40], armR: [-40, -40], legL: [100, 10], legR: [100, 10] }, { equip: 'hipBar', scene: 'bench', duration: 2.9 });
+P('gluteBridge', 'side', { hipX: 100, hipY: 172, torso: -80, armL: [-90, -90], armR: [-90, -90], legL: [100, 10], legR: [100, 10] },
+  { hipX: 100, hipY: 152, torso: -100, armL: [-90, -90], armR: [-90, -90], legL: [95, 5], legR: [95, 5] }, { duration: 2.8 });
+P('gluteKickback', 'side', { hipX: 90, hipY: 140, torso: 20, armL: [40, 40], armR: [40, 40] },
+  { hipX: 90, hipY: 140, torso: 20, armL: [40, 40], armR: [40, 40], legR: [-50, -60] }, { ankleCable: true, duration: 2.7 });
+P('sumoSquat', 'front', { hipY: 142, legL: [-22, 10], legR: [22, -10], armL: [-18, 60], armR: [18, -60] },
+  { hipY: 160, legL: [-55, 30], legR: [55, -30], armL: [-18, 60], armR: [18, -60] }, { equip: 'dumbbellOne', duration: 3 });
+P('pullThrough', 'side', { hipX: 95, hipY: 148, torso: 68, armL: [-80, -80], armR: [-80, -80], legL: [-8, 8], legR: [-8, 8] },
+  { hipX: 95, hipY: 140, torso: 12, armL: [25, 25], armR: [25, 25], legL: [-4, 4], legR: [-4, 4] }, { equip: 'cable', cable: { x: 12, y: 188 }, duration: 3 });
+P('hipAbduction', 'front', { hipY: 138, torso: 0, legL: [-8, -2], legR: [8, 2], footR: 90 },
+  { hipY: 136, torso: -5, legL: [-8, -2], legR: [46, -2], footR: 70 }, { ankleCable: true, duration: 2.8 });
+P('goodMorning', 'side', { hipX: 95, hipY: 138, torso: 8, armL: [165, 95], armR: [165, 95], legL: [-4, 4], legR: [-4, 4] },
+  { hipX: 95, hipY: 144, torso: 65, armL: [165, 95], armR: [165, 95], legL: [-4, 4], legR: [-4, 4] }, { equip: 'barbell', follow: true, duration: 3.1 });
+
+/* --- Lengan bawah --- */
+P('wristCurl', 'side', { hipX: 85, hipY: 150, torso: 5, armL: [50, 80], armR: [50, 80], wristL: -35, wristR: -35, legL: [85, 5], legR: [85, 5] },
+  { hipX: 85, hipY: 150, torso: 5, armL: [50, 80], armR: [50, 80], wristL: 40, wristR: 40, legL: [85, 5], legR: [85, 5] }, { equip: 'dumbbell', scene: 'benchSeat', duration: 2.2 });
+P('reverseWristCurl', 'side', { hipX: 85, hipY: 150, torso: 5, armL: [50, 80], armR: [50, 80], wristL: 40, wristR: 40, legL: [85, 5], legR: [85, 5] },
+  { hipX: 85, hipY: 150, torso: 5, armL: [50, 80], armR: [50, 80], wristL: -30, wristR: -30, legL: [85, 5], legR: [85, 5] }, { equip: 'dumbbell', scene: 'benchSeat', duration: 2.2 });
+P('farmerCarry', 'front', { armL: [-10, -10], armR: [10, 10] }, { armL: [-10, -10], armR: [10, 10] }, { equip: 'dumbbell', duration: 2.2 });
+PATTERNS.farmerCarry.fn = phase => {
+  const s = Math.sin(phase), b = Math.abs(Math.sin(phase * 2));
+  return pose('front', {
+    hipY: 138 - 2 * b, torso: 2 * s,
+    armL: [-10, -10], armR: [10, 10],
+    legL: [-8 - 14 * s, -4 + 10 * s], legR: [8 + 14 * s, 4 - 10 * s]
+  });
+};
+P('deadHang', 'front', { hipY: 160, torso: 2, armL: [-171, -171], armR: [171, 171], legL: [-6, -4], legR: [6, 4] },
+  { hipY: 160, torso: -2, armL: [-169, -169], armR: [169, 169], legL: [-10, -6], legR: [10, 6] }, { scene: 'pullup', duration: 4 });
+P('behindWristCurl', 'side', { hipX: 95, hipY: 138, torso: 4, armL: [-18, -18], armR: [-18, -18], wristL: -35, wristR: -35, legL: [-4, 4], legR: [-4, 4] },
+  { hipX: 95, hipY: 138, torso: 4, armL: [-18, -18], armR: [-18, -18], wristL: 50, wristR: 50, legL: [-4, 4], legR: [-4, 4] }, { equip: 'dumbbell', duration: 2.4 });
+P('cableWristCurl', 'side', { hipX: 85, hipY: 150, torso: 5, armL: [55, 80], armR: [55, 80], wristL: -30, wristR: -30, legL: [85, 5], legR: [85, 5] },
+  { hipX: 85, hipY: 150, torso: 5, armL: [55, 80], armR: [55, 80], wristL: 40, wristR: 40, legL: [85, 5], legR: [85, 5] }, { equip: 'cable', cable: { x: 185, y: 200 }, scene: 'benchSeat', duration: 2.3 });
+P('reversePreacherCurl', 'side', { hipX: 85, hipY: 145, torso: 10, armL: [60, 60], armR: [60, 60], wristL: 18, wristR: 18, legL: [85, 5], legR: [85, 5] },
+  { hipX: 85, hipY: 145, torso: 10, armL: [60, 160], armR: [60, 160], wristL: 18, wristR: 18, legL: [85, 5], legR: [85, 5] }, { equip: 'barbell', scene: 'preacher', duration: 2.7 });
+
+/* --- Betis --- */
+P('calfRaise', 'side', {}, { hipY: 128, footL: 60, footR: 60 }, { duration: 2.4 });
+P('seatedCalf', 'side', { hipX: 90, hipY: 155, torso: 5, legL: [85, 0], legR: [85, 0], armL: [30, 30], armR: [30, 30] },
+  { hipX: 90, hipY: 153, torso: 5, legL: [85, 0], legR: [85, 0], armL: [30, 30], armR: [30, 30], footL: 60, footR: 60 }, { scene: 'benchSeat', duration: 2.4 });
+P('donkeyCalf', 'side', { hipX: 95, hipY: 138, torso: 60, armL: [60, 60], armR: [60, 60] },
+  { hipX: 95, hipY: 128, torso: 60, armL: [60, 60], armR: [60, 60], footL: 60, footR: 60 }, { scene: 'benchLow', duration: 2.4 });
+P('singleCalf', 'side', { legL: [-15, -30] }, { hipY: 128, footL: 60, footR: 60, legL: [-15, -30] }, { duration: 2.4 });
+P('jumpRope', 'front', {}, {}, { equip: 'rope', duration: 1.3 });
+PATTERNS.jumpRope.fn = phase => {
+  const b = Math.abs(Math.sin(phase));
+  const p = pose('front', {
+    hipY: 138 - 9 * b, armL: [-18, -105], armR: [18, 105],
+    legL: [-5, -2 + 7 * b], legR: [5, 2 - 7 * b]
+  });
+  p.wristL = -10 * b; p.wristR = 10 * b;
+  return p;
+};
+P('legPressCalf', 'side', { hipX: 72, hipY: 150, torso: 60, legL: [75, 75], legR: [75, 75], footL: 85, footR: 85, armL: [20, 20], armR: [20, 20] },
+  { hipX: 72, hipY: 150, torso: 60, legL: [80, 80], legR: [80, 80], footL: 120, footR: 120, armL: [20, 20], armR: [20, 20] }, { scene: 'legPress', duration: 2.3 });
+P('dbCalfRaise', 'side', { hipY: 138, armL: [-6, -6], armR: [6, 6], legL: [0, 0], legR: [0, 0] },
+  { hipY: 126, armL: [-6, -6], armR: [6, 6], legL: [0, 0], legR: [0, 0], footL: 60, footR: 60 }, { equip: 'dumbbell', duration: 2.4 });
+P('tibialisRaise', 'side', { hipY: 138, torso: 2, armL: [10, 10], armR: [10, 10], legL: [0, 0], legR: [0, 0], footL: 90, footR: 90 },
+  { hipY: 139, torso: 2, armL: [10, 10], armR: [10, 10], legL: [0, 0], legR: [0, 0], footL: 128, footR: 128 }, { duration: 2.6 });
+
+/* ============================================================
+   RIG RENDERER
+   ============================================================ */
+function svgEl(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function line(parent, cls) { return svgEl('line', { class: cls, x1: 0, y1: 0, x2: 0, y2: 0 }, parent); }
+function setLine(l, a, b) { l.setAttribute('x1', a.x.toFixed(1)); l.setAttribute('y1', a.y.toFixed(1)); l.setAttribute('x2', b.x.toFixed(1)); l.setAttribute('y2', b.y.toFixed(1)); }
+
+const SCENES = {
+  floor: `<line class="scene-line" x1="20" y1="208" x2="180" y2="208"/><ellipse class="shadow" cx="100" cy="211" rx="52" ry="4"/>`,
+  none: ``,
+  bench: `<rect class="scene-fill" x="32" y="157" width="122" height="9" rx="4"/><line class="scene-line" x1="48" y1="166" x2="48" y2="205"/><line class="scene-line" x1="138" y1="166" x2="138" y2="205"/><line class="scene-line" x1="20" y1="208" x2="180" y2="208"/>`,
+  incline: `<path class="scene-fill" d="M38 182 L142 128 L150 143 L46 197 Z"/><line class="scene-line" x1="52" y1="196" x2="52" y2="208"/><line class="scene-line" x1="20" y1="208" x2="180" y2="208"/>`,
+  pullup: `<line class="scene-accent" x1="52" y1="38" x2="148" y2="38"/><line class="scene-line" x1="56" y1="38" x2="56" y2="18"/><line class="scene-line" x1="144" y1="38" x2="144" y2="18"/>`,
+  dip: `<line class="scene-accent" x1="52" y1="142" x2="148" y2="142"/><line class="scene-line" x1="58" y1="142" x2="58" y2="208"/><line class="scene-line" x1="142" y1="142" x2="142" y2="208"/>`,
+  benchDip: `<rect class="scene-fill" x="58" y="150" width="84" height="9" rx="4"/><line class="scene-line" x1="70" y1="159" x2="70" y2="208"/><line class="scene-line" x1="130" y1="159" x2="130" y2="208"/><line class="scene-line" x1="20" y1="208" x2="180" y2="208"/>`,
+  benchSeat: `<rect class="scene-fill" x="62" y="156" width="58" height="8" rx="3"/><line class="scene-line" x1="72" y1="164" x2="72" y2="208"/><line class="scene-line" x1="110" y1="164" x2="110" y2="208"/><line class="scene-line" x1="20" y1="208" x2="180" y2="208"/>`,
+  benchLow: `<rect class="scene-fill" x="14" y="186" width="58" height="8" rx="3"/><line class="scene-line" x1="24" y1="194" x2="24" y2="208"/><line class="scene-line" x1="62" y1="194" x2="62" y2="208"/><line class="scene-line" x1="20" y1="208" x2="180" y2="208"/>`,
+  legPress: `<line class="scene-accent" x1="152" y1="136" x2="152" y2="196"/><path class="scene-fill" d="M62 152 L82 132 L98 148 L78 168 Z"/><line class="scene-line" x1="20" y1="208" x2="180" y2="208"/>`,
+  legExt: `<rect class="scene-fill" x="52" y="156" width="54" height="8" rx="3"/><line class="scene-line" x1="62" y1="164" x2="62" y2="208"/><line class="scene-line" x1="98" y1="164" x2="98" y2="208"/><circle class="scene-line" cx="112" cy="155" r="3"/><line class="scene-line" x1="112" y1="155" x2="112" y2="188"/><line class="scene-line" x1="20" y1="208" x2="180" y2="208"/>`,
+  preacher: `<path class="scene-fill" d="M86 152 L128 118 L140 130 L98 164 Z"/><line class="scene-line" x1="100" y1="162" x2="100" y2="208"/><line class="scene-line" x1="20" y1="208" x2="180" y2="208"/>`,
+  decline: `<rect class="scene-fill" x="14" y="158" width="64" height="9" rx="4"/><line class="scene-line" x1="26" y1="167" x2="26" y2="208"/><line class="scene-line" x1="66" y1="167" x2="66" y2="208"/><line class="scene-line" x1="20" y1="208" x2="180" y2="208"/>`,
+  box: `<rect class="scene-fill" x="106" y="170" width="84" height="38" rx="5"/><line class="scene-line" x1="106" y1="170" x2="190" y2="170"/><line class="scene-line" x1="20" y1="208" x2="180" y2="208"/>`
+};
+
+function createRig(container, patternId, accent, opts) {
+  const pat = PATTERNS[patternId] || PATTERNS.curl;
+  const o = opts || {};
+  let svg;
+  if (container.tagName && container.tagName.toLowerCase() === 'svg') {
+    svg = container;
+    svg.innerHTML = '';
+    if (!svg.getAttribute('viewBox')) svg.setAttribute('viewBox', '0 0 200 230');
+    svg.classList.add('rig-svg');
+  } else {
+    svg = svgEl('svg', { viewBox: '0 0 200 230', class: 'rig-svg', 'aria-hidden': 'true' });
+    container.appendChild(svg);
+  }
+  svg.style.setProperty('--rig-accent', accent || '#d8ff3e');
+  const scene = svgEl('g', { class: 'scene' }, svg);
+  scene.innerHTML = SCENES[pat.scene] || '';
+  const far = svgEl('g', { class: 'far' }, svg);
+  const near = svgEl('g', { class: 'near' }, svg);
+  const bodyG = svgEl('g', { class: 'body' }, svg);
+  const eqG = svgEl('g', { class: 'equip' }, svg);
+
+  const farArm = [line(far, 'ln'), line(far, 'ln')];
+  const farHand = line(far, 'hand-line');
+  const farLeg = [line(far, 'ln'), line(far, 'ln')];
+  const farFoot = line(far, 'ln thin');
+  const torso = line(bodyG, 'ln');
+  const head = svgEl('circle', { class: 'head', cx: 0, cy: 0, r: 11 }, bodyG);
+  const nearArm = [line(near, 'ln'), line(near, 'ln')];
+  const nearHand = line(near, 'hand-line');
+  const nearLeg = [line(near, 'ln'), line(near, 'ln')];
+  const nearFoot = line(near, 'ln thin');
+
+  if (pat.view === 'front') { far.style.opacity = '1'; svg.classList.add('view-front'); }
+  if (pat.view === 'side') { far.style.opacity = '.55'; }
+
+  /* equipment elements */
+  const eq = {};
+  eq.dumbbellFar = svgEl('g', { class: 'dumbbell' }, eqG);
+  eq.dumbbellFar.line = line(eq.dumbbellFar, 'eq-line');
+  eq.dumbbellFar.w1 = svgEl('circle', { class: 'eq-weight', r: 4.2 }, eq.dumbbellFar);
+  eq.dumbbellFar.w2 = svgEl('circle', { class: 'eq-weight', r: 4.2 }, eq.dumbbellFar);
+
+  eq.dumbbellNear = svgEl('g', { class: 'dumbbell' }, eqG);
+  eq.dumbbellNear.line = line(eq.dumbbellNear, 'eq-line');
+  eq.dumbbellNear.w1 = svgEl('circle', { class: 'eq-weight', r: 4.2 }, eq.dumbbellNear);
+  eq.dumbbellNear.w2 = svgEl('circle', { class: 'eq-weight', r: 4.2 }, eq.dumbbellNear);
+
+  eq.dumbbellOne = svgEl('g', { class: 'dumbbell' }, eqG);
+  eq.dumbbellOne.line = line(eq.dumbbellOne, 'eq-line');
+  eq.dumbbellOne.w1 = svgEl('circle', { class: 'eq-weight', r: 4.2 }, eq.dumbbellOne);
+  eq.dumbbellOne.w2 = svgEl('circle', { class: 'eq-weight', r: 4.2 }, eq.dumbbellOne);
+
+  eq.barbell = svgEl('g', {}, eqG);
+  eq.barbell.line = line(eq.barbell, 'eq-bar');
+  eq.barbell.p1 = svgEl('circle', { class: 'eq-weight', r: 5.4 }, eq.barbell);
+  eq.barbell.p2 = svgEl('circle', { class: 'eq-weight', r: 5.4 }, eq.barbell);
+
+  eq.cable = svgEl('g', {}, eqG);
+  eq.cable.l1 = svgEl('line', { class: 'eq-cable', x1: 0, y1: 0, x2: 0, y2: 0 }, eq.cable);
+  eq.cable.l2 = svgEl('line', { class: 'eq-cable', x1: 0, y1: 0, x2: 0, y2: 0 }, eq.cable);
+  eq.cable.p1 = svgEl('circle', { class: 'eq-pulley', r: 3 }, eq.cable);
+  eq.cable.p2 = svgEl('circle', { class: 'eq-pulley', r: 3 }, eq.cable);
+
+  eq.barCable = svgEl('g', {}, eqG);
+  eq.barCable.bar = line(eq.barCable, 'eq-bar');
+  eq.barCable.p1 = svgEl('circle', { class: 'eq-weight', r: 4.4 }, eq.barCable);
+  eq.barCable.p2 = svgEl('circle', { class: 'eq-weight', r: 4.4 }, eq.barCable);
+  eq.barCable.l = svgEl('line', { class: 'eq-cable', x1: 0, y1: 0, x2: 0, y2: 0 }, eq.barCable);
+  eq.barCable.p = svgEl('circle', { class: 'eq-pulley', r: 3 }, eq.barCable);
+
+  eq.ball = svgEl('g', {}, eqG);
+  eq.ball.c = svgEl('circle', { r: 9, fill: 'rgba(216,255,62,.18)', stroke: 'rgba(216,255,62,.5)', 'stroke-width': 1.5 }, eq.ball);
+
+  eq.rope = svgEl('g', {}, eqG);
+  eq.rope.path = svgEl('path', { fill: 'none', stroke: 'rgba(216,255,62,.45)', 'stroke-width': 1.6, 'stroke-dasharray': '5 5' }, eq.rope);
+
+  eq.hipBar = svgEl('g', {}, eqG);
+  eq.hipBar.line = line(eq.hipBar, 'eq-bar');
+  eq.hipBar.p1 = svgEl('circle', { class: 'eq-weight', r: 5.4 }, eq.hipBar);
+  eq.hipBar.p2 = svgEl('circle', { class: 'eq-weight', r: 5.4 }, eq.hipBar);
+
+  eq.ankleCable = svgEl('g', {}, eqG);
+  eq.ankleCable.l = svgEl('line', { class: 'eq-cable', x1: 0, y1: 0, x2: 0, y2: 0 }, eq.ankleCable);
+  eq.ankleCable.p = svgEl('circle', { class: 'eq-pulley', r: 3 }, eq.ankleCable);
+
+  const rig = {
+    svg, pattern: pat, view: pat.view, far, near, eq, scene,
+    farArm, farHand, farLeg, farFoot, nearArm, nearHand, nearLeg, nearFoot, torso, head,
+    active: o.active !== false, paused: !!o.paused,
+    start: performance.now(), offset: o.offset == null ? Math.random() * 10 : o.offset,
+    container
+  };
+  container.__rig = rig;
+  RIGS.push(rig);
+  if (!o.noObserve) observer.observe(container);
+  renderRig(rig, rig.offset);
+  return rig;
+}
+
+function limbJoints(shoulder, angles, wristOff, shift) {
+  let elbow = add(shoulder, dir(angles[0], UPPER));
+  let wrist = add(elbow, dir(angles[1], FORE));
+  let handEnd = add(wrist, dir(angles[1] + wristOff, HAND));
+  if (shift) { elbow = add(elbow, shift); wrist = add(wrist, shift); handEnd = add(handEnd, shift); }
+  return { elbow, wrist, handEnd };
+}
+function legJoints(hip, angles, footAngle, shift) {
+  let knee = add(hip, dir(angles[0], THIGH));
+  let ankle = add(knee, dir(angles[1], SHIN));
+  let toe = add(ankle, dir(footAngle, 9));
+  if (shift) { knee = add(knee, shift); ankle = add(ankle, shift); toe = add(toe, shift); }
+  return { knee, ankle, toe };
+}
+
+function renderRig(rig, phase) {
+  const p = rig.pattern.fn(phase);
+  const view = rig.view;
+  const hip = { x: p.hipX, y: p.hipY };
+  const t = p.torso;
+  const up = { x: Math.sin(rad(t)), y: -Math.cos(rad(t)) };
+  const shoulder = { x: hip.x + up.x * TORSO, y: hip.y + up.y * TORSO };
+  const shrug = p.shrug || 0;
+  shoulder.y -= shrug;
+  const head = { x: shoulder.x + up.x * 16, y: shoulder.y + up.y * 16 + shrug * 0.45 };
+  const perp = { x: Math.cos(rad(t)), y: Math.sin(rad(t)) };
+  let sL, sR, hL, hR;
+  if (view === 'front') {
+    sL = { x: shoulder.x - perp.x * 8, y: shoulder.y - perp.y * 8 };
+    sR = { x: shoulder.x + perp.x * 8, y: shoulder.y + perp.y * 8 };
+    hL = { x: hip.x - perp.x * 7, y: hip.y - perp.y * 7 };
+    hR = { x: hip.x + perp.x * 7, y: hip.y + perp.y * 7 };
+  } else {
+    sL = { x: shoulder.x - 2, y: shoulder.y + 1 };
+    sR = { x: shoulder.x + 2, y: shoulder.y - 1 };
+    hL = { x: hip.x - 2, y: hip.y + 1 };
+    hR = { x: hip.x + 2, y: hip.y - 1 };
+  }
+  const follow = rig.pattern.follow ? t : 0;
+  const armL = [p.armL[0] + follow, p.armL[1] + follow];
+  const armR = [p.armR[0] + follow, p.armR[1] + follow];
+  const farShift = view === 'side' ? { x: -3, y: 2 } : null;
+  const jL = limbJoints(sL, armL, p.wristL, farShift);
+  const jR = limbJoints(sR, armR, p.wristR, null);
+  const lL = legJoints(hL, p.legL, p.footL, farShift);
+  const lR = legJoints(hR, p.legR, p.footR, null);
+
+  setLine(rig.torso, hip, shoulder);
+  rig.head.setAttribute('cx', head.x.toFixed(1));
+  rig.head.setAttribute('cy', head.y.toFixed(1));
+
+  setLine(rig.farArm[0], sL, jL.elbow); setLine(rig.farArm[1], jL.elbow, jL.wrist);
+  setLine(rig.farHand, jL.wrist, jL.handEnd);
+  setLine(rig.farLeg[0], hL, lL.knee); setLine(rig.farLeg[1], lL.knee, lL.ankle);
+  setLine(rig.farFoot, lL.ankle, lL.toe);
+
+  setLine(rig.nearArm[0], sR, jR.elbow); setLine(rig.nearArm[1], jR.elbow, jR.wrist);
+  setLine(rig.nearHand, jR.wrist, jR.handEnd);
+  setLine(rig.nearLeg[0], hR, lR.knee); setLine(rig.nearLeg[1], lR.knee, lR.ankle);
+  setLine(rig.nearFoot, lR.ankle, lR.toe);
+
+  /* equipment */
+  const eq = rig.eq;
+  Object.values(eq).forEach(g => { if (g.style) g.style.display = 'none'; });
+  const type = rig.pattern.equip;
+  const front = view === 'front';
+  const showFar = front;
+
+  if (type === 'dumbbell' || type === 'dumbbellOne') {
+    const hands = [];
+    if (showFar) hands.push({ g: eq.dumbbellFar, h: jL.handEnd, a: armL[1] + p.wristL });
+    hands.push({ g: eq.dumbbellNear, h: jR.handEnd, a: armR[1] + p.wristR });
+    if (type === 'dumbbellOne') {
+      const mid = { x: (jL.handEnd.x + jR.handEnd.x) / 2, y: (jL.handEnd.y + jR.handEnd.y) / 2 };
+      const g = eq.dumbbellOne;
+      g.style.display = '';
+      const ang = armR[1] + p.wristR + 90;
+      const d = dir(ang, 7);
+      setLine(g.line, { x: mid.x - d.x, y: mid.y - d.y }, { x: mid.x + d.x, y: mid.y + d.y });
+      g.w1.setAttribute('cx', mid.x - d.x); g.w1.setAttribute('cy', mid.y - d.y);
+      g.w2.setAttribute('cx', mid.x + d.x); g.w2.setAttribute('cy', mid.y + d.y);
+    } else {
+      hands.forEach(({ g, h, a }) => {
+        g.style.display = '';
+        const ang = a + 90, d = dir(ang, 7);
+        setLine(g.line, { x: h.x - d.x, y: h.y - d.y }, { x: h.x + d.x, y: h.y + d.y });
+        g.w1.setAttribute('cx', h.x - d.x); g.w1.setAttribute('cy', h.y - d.y);
+        g.w2.setAttribute('cx', h.x + d.x); g.w2.setAttribute('cy', h.y + d.y);
+      });
+    }
+  } else if (type === 'barbell') {
+    const g = eq.barbell;
+    g.style.display = '';
+    if (front) {
+      const a = jL.handEnd, b = jR.handEnd;
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len, uy = dy / len;
+      const p1 = { x: a.x - ux * 12, y: a.y - uy * 12 };
+      const p2 = { x: b.x + ux * 12, y: b.y + uy * 12 };
+      setLine(g.line, p1, p2);
+      g.p1.setAttribute('cx', p1.x); g.p1.setAttribute('cy', p1.y);
+      g.p2.setAttribute('cx', p2.x); g.p2.setAttribute('cy', p2.y);
+    } else {
+      const h = jR.handEnd;
+      setLine(g.line, { x: h.x - 10, y: h.y }, { x: h.x + 10, y: h.y });
+      g.p1.setAttribute('cx', h.x - 10); g.p1.setAttribute('cy', h.y);
+      g.p2.setAttribute('cx', h.x + 10); g.p2.setAttribute('cy', h.y);
+    }
+  } else if (type === 'cable' && rig.pattern.cable) {
+    const g = eq.cable;
+    g.style.display = '';
+    const c = rig.pattern.cable;
+    const c2 = rig.pattern.cable2 || c;
+    setLine(g.l1, jR.handEnd, c);
+    if (front) setLine(g.l2, jL.handEnd, c2); else g.l2.style.display = 'none';
+    g.p1.setAttribute('cx', c.x); g.p1.setAttribute('cy', c.y);
+    g.p2.setAttribute('cx', c2.x); g.p2.setAttribute('cy', c2.y);
+  } else if (type === 'barCable') {
+    const g = eq.barCable;
+    g.style.display = '';
+    const a = jL.handEnd, b = jR.handEnd;
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len;
+    const p1 = { x: a.x - ux * 10, y: a.y - uy * 10 };
+    const p2 = { x: b.x + ux * 10, y: b.y + uy * 10 };
+    setLine(g.bar, p1, p2);
+    g.p1.setAttribute('cx', p1.x); g.p1.setAttribute('cy', p1.y);
+    g.p2.setAttribute('cx', p2.x); g.p2.setAttribute('cy', p2.y);
+    const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    const c = rig.pattern.cable || { x: 100, y: 20 };
+    setLine(g.l, mid, c);
+    g.p.setAttribute('cx', c.x); g.p.setAttribute('cy', c.y);
+  } else if (type === 'ball') {
+    const g = eq.ball;
+    g.style.display = '';
+    const mid = { x: (jL.handEnd.x + jR.handEnd.x) / 2, y: (jL.handEnd.y + jR.handEnd.y) / 2 };
+    g.c.setAttribute('cx', mid.x); g.c.setAttribute('cy', mid.y);
+  } else if (type === 'rope') {
+    const g = eq.rope;
+    g.style.display = '';
+    const a = jL.handEnd, b = jR.handEnd;
+    g.path.setAttribute('d', `M ${a.x} ${a.y} Q 100 238 ${b.x} ${b.y}`);
+  } else if (type === 'hipBar') {
+    const g = eq.hipBar;
+    g.style.display = '';
+    const d = dir(t + 90, 16);
+    const p1 = { x: hip.x - d.x, y: hip.y - d.y };
+    const p2 = { x: hip.x + d.x, y: hip.y + d.y };
+    setLine(g.line, p1, p2);
+    g.p1.setAttribute('cx', p1.x); g.p1.setAttribute('cy', p1.y);
+    g.p2.setAttribute('cx', p2.x); g.p2.setAttribute('cy', p2.y);
+  }
+  if (rig.pattern.ankleCable) {
+    const g = eq.ankleCable;
+    g.style.display = '';
+    const c = { x: 10, y: 178 };
+    setLine(g.l, lR.ankle, c);
+    g.p.setAttribute('cx', c.x); g.p.setAttribute('cy', c.y);
+  }
+}
+
+const RIGS = [];
+let rafStarted = false;
+function startLoop() {
+  if (rafStarted) return;
+  rafStarted = true;
+  const tick = now => {
+    for (const r of RIGS) {
+      if (!r.active || r.paused) continue;
+      const phase = ((now - r.start) / 1000) * (TAU / r.pattern.duration) + r.offset;
+      renderRig(r, phase);
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.target.__rig) e.target.__rig.active = e.isIntersecting; });
+}, { rootMargin: '120px' });
+
+function destroyRig(rig) {
+  const i = RIGS.indexOf(rig);
+  if (i > -1) RIGS.splice(i, 1);
+  observer.unobserve(rig.container);
+  if (rig.container) rig.container.__rig = null;
+  if (rig.svg && rig.svg.parentNode) rig.svg.parentNode.removeChild(rig.svg);
+}
+
+/* ============================================================
+   UI
+   ============================================================ */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const rgba = (hex, a) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+};
+const ICON = {
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+  dumbbell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>',
+  steps: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M4 12h16M4 17h7"/><path d="m17 5 2 2-2 2"/></svg>',
+  bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg>',
+  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
+  shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>'
+};
+
+const state = { groupId: null, modalGroup: null, modalIndex: 0, modalRig: null, detailRigs: [] };
+const mainView = $('#mainView');
+const groupView = $('#groupView');
+const groupViewInner = $('#groupViewInner');
+const modal = $('#exerciseModal');
+const modalDialog = $('#modalDialog');
+const searchPop = $('#searchPop');
+const searchInput = $('#searchInput');
+
+/* ---------- marquee ---------- */
+(function buildMarquee() {
+  const words = GROUPS.map(g => g.name.toUpperCase());
+  const extra = ['FORM DULU', 'BEBAN KEMUDIAN', 'KONSISTEN', 'PROGRESIF', 'RECOVERY'];
+  const all = words.concat(extra);
+  const chunk = all.map(w => `<span class="marquee-item"><span>${w}</span><i></i></span>`).join('');
+  $('#marqueeTrack').innerHTML = chunk + chunk;
+})();
+
+/* ---------- group cards ---------- */
+function renderGroups() {
+  const grid = $('#groupsGrid');
+  grid.innerHTML = '';
+  GROUPS.forEach((g, i) => {
+    const card = document.createElement('article');
+    card.className = 'group-card reveal';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.dataset.group = g.id;
+    card.style.setProperty('--accent', g.color);
+    card.style.setProperty('--accent-soft', rgba(g.color, .13));
+    card.style.setProperty('--accent-line', rgba(g.color, .34));
+    card.innerHTML = `
+      <div class="gc-visual">
+        <span class="glow"></span>
+        <span class="gc-num">${String(i + 1).padStart(2, '0')}</span>
+        <span class="gc-badge">${g.exercises.length} gerakan</span>
+      </div>
+      <div class="gc-body">
+        <div class="gc-title-row">
+          <div>
+            <h3 class="gc-title">${g.name}</h3>
+            <div class="gc-latin">${g.latin}</div>
+          </div>
+        </div>
+        <p class="gc-desc">${g.desc}</p>
+        <div class="gc-foot">
+          <span class="gc-count">${ICON.dumbbell} ${g.exercises.length} gerakan</span>
+          <span class="gc-arrow">${ICON.arrow}</span>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+    const visual = $('.gc-visual', card);
+    createRig(visual, g.exercises[0].pattern, g.color, { offset: i * 1.7 });
+    const open = () => openGroup(g.id);
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+  });
+  observeReveals(grid);
+}
+
+/* ---------- group detail ---------- */
+function clearDetailRigs() {
+  state.detailRigs.forEach(r => destroyRig(r));
+  state.detailRigs = [];
+}
+function openGroup(id, updateHash) {
+  const g = GROUPS.find(x => x.id === id);
+  if (!g) return;
+  clearDetailRigs();
+  state.groupId = id;
+  mainView.classList.add('hidden');
+  groupView.classList.remove('hidden');
+  const levelCount = { Pemula: 0, Menengah: 0, Mahir: 0 };
+  g.exercises.forEach(e => levelCount[e.level]++);
+  const levelTotal = Object.keys(levelCount).filter(k => levelCount[k]).length;
+  groupViewInner.innerHTML = `
+    <div class="detail-top">
+      <button class="back-btn" id="backBtn">${ICON.left} Kembali ke semua otot</button>
+      <div class="detail-actions">
+        <button class="btn btn-ghost" id="detailRandom" style="height:42px;padding:0 16px;font-size:12.5px">${ICON.shuffle} Acak gerakan</button>
+      </div>
+    </div>
+    <section class="detail-hero" style="--accent:${g.color};--accent-soft:${rgba(g.color, .14)};--accent-line:${rgba(g.color, .34)}">
+      <div class="detail-copy">
+        <span class="kicker">Grup otot</span>
+        <h1>${g.name}</h1>
+        <div class="latin">${g.latin}</div>
+        <p>${g.long}</p>
+        <div class="detail-stats">
+          <div class="detail-stat"><b>${g.exercises.length}</b><span>Gerakan</span></div>
+          <div class="detail-stat"><b>${levelTotal}</b><span>Level</span></div>
+          <div class="detail-stat"><b>3–4</b><span>Set / gerakan</span></div>
+        </div>
+      </div>
+      <div class="detail-rig" id="detailRig" style="--rig-accent:${g.color}"></div>
+    </section>
+    <div class="exercise-grid" id="exerciseGrid"></div>
+    <div class="detail-footnote" style="margin:26px 0 10px;color:var(--muted);font-size:12px;text-align:center">
+      Klik salah satu kartu untuk melihat animasi besar, langkah, dan tips form.
+    </div>`;
+
+  const grid = $('#exerciseGrid', groupViewInner);
+  g.exercises.forEach((ex, i) => {
+    const card = document.createElement('article');
+    card.className = 'exercise-card';
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.style.setProperty('--accent', g.color);
+    card.style.setProperty('--accent-soft', rgba(g.color, .13));
+    card.style.setProperty('--accent-line', rgba(g.color, .32));
+    card.innerHTML = `
+      <div class="ec-visual"></div>
+      <div class="ec-body">
+        <div class="ec-top">
+          <span class="ec-index">${String(i + 1).padStart(2, '0')}</span>
+          <span class="ec-level ${ex.level.toLowerCase()}">${ex.level}</span>
+        </div>
+        <h2 class="ec-name">${ex.name}</h2>
+        <p class="ec-desc">${ex.desc}</p>
+        <div class="ec-foot">
+          <span class="ec-sets"><b>${ex.sets}</b> · ${ex.reps}</span>
+          <span class="ec-open">Lihat ${ICON.arrow}</span>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+    const rig = createRig($('.ec-visual', card), ex.pattern, g.color, { offset: i * 1.3 });
+    state.detailRigs.push(rig);
+    const open = () => openExercise(g.id, i);
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+  });
+
+  const heroRig = createRig($('#detailRig', groupViewInner), g.exercises[0].pattern, g.color, { offset: 0, active: true, noObserve: true });
+  state.detailRigs.push(heroRig);
+  $('#backBtn', groupViewInner).addEventListener('click', backToMain);
+  $('#detailRandom', groupViewInner).addEventListener('click', randomExercise);
+  if (updateHash !== false) history.pushState({ group: id }, '', '#/grup/' + id);
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+}
+
+function backToMain() {
+  clearDetailRigs();
+  state.groupId = null;
+  groupView.classList.add('hidden');
+  mainView.classList.remove('hidden');
+  if (location.hash.startsWith('#/grup/')) history.pushState(null, '', '#grup-otot');
+  requestAnimationFrame(() => {
+    const el = $('#grup-otot');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+/* ---------- modal ---------- */
+function openExercise(groupId, index) {
+  const g = GROUPS.find(x => x.id === groupId);
+  if (!g) return;
+  const ex = g.exercises[index];
+  if (!ex) return;
+  state.modalGroup = g;
+  state.modalIndex = index;
+  if (state.modalRig) { destroyRig(state.modalRig); state.modalRig = null; }
+  const total = g.exercises.length;
+  modalDialog.innerHTML = `
+    <button class="modal-close" id="modalClose" aria-label="Tutup">${ICON.close}</button>
+    <div class="modal-visual" style="--accent:${g.color};--accent-soft:${rgba(g.color, .14)};--accent-line:${rgba(g.color, .34)}">
+      <div class="mv-stage">
+        <span class="stage-ring"></span>
+        <div id="modalRig" style="display:contents"></div>
+      </div>
+      <div class="mv-controls">
+        <button id="pauseBtn">${ICON.pause} <span>Jeda</span></button>
+        <span class="mv-badge"><i></i> Animasi</span>
+      </div>
+    </div>
+    <div class="modal-content" style="--accent:${g.color};--accent-soft:${rgba(g.color, .14)};--accent-line:${rgba(g.color, .34)}">
+      <div class="mc-eyebrow">
+        <span class="mc-group">${g.name} · ${g.latin}</span>
+        <span class="mc-level ${ex.level.toLowerCase()}">${ex.level}</span>
+      </div>
+      <h2>${ex.name}</h2>
+      <p class="mc-desc">${ex.desc}</p>
+      <div class="mc-stats">
+        <div class="mc-stat"><span>Set</span><b>${ex.sets}</b></div>
+        <div class="mc-stat"><span>Repetisi</span><b>${ex.reps}</b></div>
+        <div class="mc-stat"><span>Fokus</span><b>${ex.muscles[0]}</b></div>
+      </div>
+      <div class="mc-block">
+        <h3>${ICON.steps} Cara melakukan</h3>
+        <div class="steps">${ex.steps.map(s => `<div class="step">${s}</div>`).join('')}</div>
+      </div>
+      <div class="mc-block">
+        <h3>${ICON.bulb} Tips form</h3>
+        <div class="tips">${ex.tips.map(t => `<div class="tip">${t}</div>`).join('')}</div>
+      </div>
+      <div class="mc-block">
+        <h3>${ICON.target} Otot yang dilatih</h3>
+        <div class="muscles">${ex.muscles.map(m => `<span class="muscle">${m}</span>`).join('')}</div>
+      </div>
+      <div class="modal-nav">
+        <button id="prevEx" ${index === 0 ? 'disabled' : ''}>${ICON.left} Sebelumnya</button>
+        <span class="mn-count">${index + 1} / ${total}</span>
+        <button id="nextEx" ${index === total - 1 ? 'disabled' : ''}>Selanjutnya ${ICON.arrow}</button>
+      </div>
+    </div>`;
+  modal.classList.add('open');
+  document.body.classList.add('modal-open');
+  document.body.style.overflow = 'hidden';
+  const rig = createRig($('#modalRig'), ex.pattern, g.color, { offset: 0, active: true, noObserve: true });
+  state.modalRig = rig;
+  const pauseBtn = $('#pauseBtn');
+  const syncPause = () => {
+    pauseBtn.innerHTML = rig.paused ? ICON.play + ' <span>Putar</span>' : ICON.pause + ' <span>Jeda</span>';
+    pauseBtn.setAttribute('aria-pressed', String(rig.paused));
+  };
+  syncPause();
+  pauseBtn.addEventListener('click', () => { rig.paused = !rig.paused; syncPause(); });
+  $('#modalClose').addEventListener('click', closeModal);
+  $('#prevEx').addEventListener('click', () => { if (state.modalIndex > 0) openExercise(g.id, state.modalIndex - 1); });
+  $('#nextEx').addEventListener('click', () => { if (state.modalIndex < total - 1) openExercise(g.id, state.modalIndex + 1); });
+  requestAnimationFrame(() => { const c = $('.modal-content'); if (c) c.scrollTop = 0; });
+}
+function closeModal() {
+  modal.classList.remove('open');
+  document.body.classList.remove('modal-open');
+  document.body.style.overflow = '';
+  if (state.modalRig) { destroyRig(state.modalRig); state.modalRig = null; }
+  state.modalGroup = null;
+}
+$('#modalBackdrop').addEventListener('click', closeModal);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (modal.classList.contains('open')) closeModal();
+    else if (searchPop.classList.contains('open')) closeSearch();
+  }
+});
+
+/* ---------- random ---------- */
+function randomExercise() {
+  const g = GROUPS[Math.floor(Math.random() * GROUPS.length)];
+  openExercise(g.id, Math.floor(Math.random() * g.exercises.length));
+}
+$('#randomBtn').addEventListener('click', randomExercise);
+$('#randomBtn2').addEventListener('click', randomExercise);
+$('#footerRandom').addEventListener('click', e => { e.preventDefault(); randomExercise(); });
+
+/* ---------- search ---------- */
+function openSearchResults() {
+  const q = searchInput.value.trim().toLowerCase();
+  if (q.length < 1) { searchPop.classList.remove('open'); return; }
+  const results = [];
+  GROUPS.forEach(g => {
+    g.exercises.forEach((ex, i) => {
+      const hay = (ex.name + ' ' + g.name + ' ' + g.latin + ' ' + ex.muscles.join(' ') + ' ' + ex.level).toLowerCase();
+      if (hay.includes(q)) results.push({ g, ex, i });
+    });
+  });
+  if (!results.length) {
+    searchPop.innerHTML = '<div class="empty">Tidak ada gerakan yang cocok. Coba kata kunci lain.</div>';
+  } else {
+    searchPop.innerHTML = results.slice(0, 8).map(({ g, ex, i }) => `
+      <div class="search-item" data-group="${g.id}" data-index="${i}" role="option" tabindex="0">
+        <span class="dot" style="background:${g.color}"></span>
+        <div>
+          <div class="si-name">${ex.name}</div>
+          <div class="si-meta">${g.name} · ${ex.level} · ${ex.sets}</div>
+        </div>
+        <span class="si-go">${ICON.arrow}</span>
+      </div>`).join('');
+    $$('.search-item', searchPop).forEach(item => {
+      const go = () => {
+        closeSearch();
+        openExercise(item.dataset.group, Number(item.dataset.index));
+      };
+      item.addEventListener('click', go);
+      item.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    });
+  }
+  searchPop.classList.add('open');
+}
+function closeSearch() {
+  searchPop.classList.remove('open');
+  searchInput.blur();
+}
+searchInput.addEventListener('input', openSearchResults);
+searchInput.addEventListener('focus', () => { if (searchInput.value.trim()) openSearchResults(); });
+document.addEventListener('click', e => {
+  if (!searchPop.contains(e.target) && !e.target.closest('#navSearchWrap')) closeSearch();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) {
+    e.preventDefault();
+    searchInput.focus();
+  }
+});
+
+/* ---------- routing ---------- */
+function route() {
+  const h = location.hash;
+  if (h.startsWith('#/grup/')) {
+    const id = h.slice(7);
+    if (!GROUPS.some(g => g.id === id)) {
+      history.replaceState(null, '', '#grup-otot');
+      if (!groupView.classList.contains('hidden')) {
+        clearDetailRigs();
+        state.groupId = null;
+        groupView.classList.add('hidden');
+        mainView.classList.remove('hidden');
+      }
+      return;
+    }
+    if (id !== state.groupId || groupView.classList.contains('hidden')) openGroup(id, false);
+  } else if (!groupView.classList.contains('hidden')) {
+    clearDetailRigs();
+    state.groupId = null;
+    groupView.classList.add('hidden');
+    mainView.classList.remove('hidden');
+    const target = h && h !== '#' ? document.querySelector(h) : null;
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+}
+window.addEventListener('popstate', route);
+window.addEventListener('hashchange', route);
+
+/* ---------- nav / mobile ---------- */
+const nav = $('#nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 18);
+}, { passive: true });
+
+const mobileMenu = document.createElement('div');
+mobileMenu.className = 'mobile-menu';
+mobileMenu.innerHTML = `
+  <a href="#grup-otot" data-close>Grup Otot</a>
+  <a href="#panduan" data-close>Panduan</a>
+  <a href="#pemula" data-close>Untuk Pemula</a>
+  <a href="#" id="mobileRandom">${ICON.shuffle} Acak Gerakan</a>`;
+document.body.appendChild(mobileMenu);
+$('#menuBtn').addEventListener('click', () => mobileMenu.classList.toggle('open'));
+$$('a[data-close]', mobileMenu).forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+$('#mobileRandom', mobileMenu).addEventListener('click', e => { e.preventDefault(); mobileMenu.classList.remove('open'); randomExercise(); });
+
+/* nav links while in detail view */
+$$('.nav-links a, .brand').forEach(a => {
+  a.addEventListener('click', () => {
+    if (!groupView.classList.contains('hidden')) {
+      clearDetailRigs();
+      state.groupId = null;
+      groupView.classList.add('hidden');
+      mainView.classList.remove('hidden');
+    }
+  });
+});
+
+/* footer group links */
+$$('[data-footer-group]').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); openGroup(a.dataset.footerGroup); });
+});
+
+/* ---------- reveal on scroll ---------- */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -60px 0px' });
+function observeReveals(root) {
+  $$('.reveal', root || document).forEach(el => {
+    if (!el.classList.contains('in')) revealObserver.observe(el);
+  });
+}
+
+/* ---------- boot ---------- */
+renderGroups();
+createRig($('#heroRig'), 'curl', '#d8ff3e', { offset: 0, active: true, noObserve: true });
+startLoop();
+observeReveals();
+if (location.hash.startsWith('#/grup/')) route();
+
+
+</script>
+</body>
+</html>
