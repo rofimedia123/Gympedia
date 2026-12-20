@@ -16,6 +16,7 @@ Gympedia adalah situs web statis satu halaman yang membantu pemula mengenal gera
 - **80 gerakan**, 8 gerakan untuk setiap dari 10 grup otot (bahu, punggung, dada, perut, kaki, bisep, trisep, bokong, lengan bawah, betis).
 - **Animasi stickman SVG interaktif** untuk setiap gerakan, digambar langsung di browser:
   - 80 pola animasi berbeda (satu per gerakan), termasuk variasi dengan dumbbell, barbell, kabel, mesin, bench, pull-up bar, dan tali.
+  - Gerakan mengalir: ritme repetisi dengan jeda singkat di ujung, follow-through antar sendi, serta napas dan ayunan halus agar tidak kaku.
   - Bisa **dijeda / diputar** kapan saja.
   - Tampilan depan dan samping, dengan sisi tubuh terjauh diredupkan untuk memberi kedalaman.
 - **Panduan lengkap per gerakan:** level kesulitan, set, repetisi, deskripsi, 3 langkah melakukan, 2 tips form, dan daftar otot target.
@@ -96,8 +97,8 @@ Di dalam `index.html`, bagian-bagian utamanya:
 | --- | --- |
 | `<style>` | Tema gelap neon-lime, layout responsif, komponen kartu, modal, dan animasi CSS |
 | `GROUPS` / `E(...)` | Data 10 grup otot dan 80 gerakan (level, set, rep, langkah, tips, otot target) |
-| `PATTERNS` / `P(...)` | 80 pola animasi; pose awal dan akhir diinterpolasi, atau memakai `fn` khusus untuk gerakan dinamis |
-| `createRig` / `renderRig` | Membangun elemen SVG stickman, peralatan, dan scene, lalu menggambar pose tiap frame |
+| `PATTERNS` / `P(...)` | 80 pola animasi; pose awal dan akhir diinterpolasi dengan kurva repetisi (`repEase`), atau memakai `fn` khusus untuk gerakan dinamis |
+| `createRig` / `renderRig` | Membangun elemen SVG stickman, peralatan, dan scene, lalu menggambar pose tiap frame dengan follow-through sendi, napas, dan ayunan halus |
 | `startLoop` | Satu loop `requestAnimationFrame` untuk semua animasi yang aktif |
 | UI / routing | Pencarian, tombol acak, render kartu, modal detail, dan hash routing (`#/grup/{id}`) |
 

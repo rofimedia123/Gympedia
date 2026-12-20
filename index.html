@@ -1267,6 +1267,12 @@ function mixPose(a, b, t) {
   ['armL', 'armR', 'legL', 'legR'].forEach(k => out[k] = [lerp(a[k][0], b[k][0], t), lerp(a[k][1], b[k][1], t)]);
   return out;
 }
+/* Kurva repetisi: melambat & menahan sebentar di ujung, dorong A→B sedikit lebih cepat dari tarik. */
+function repEase(phase) {
+  const w = phase + 0.11 * Math.sin(phase);
+  const c = 0.5 - 0.5 * Math.cos(w);
+  return lerp(c, c * c * (3 - 2 * c), 0.58);
+}
 /* Dua sudut lengan agar ujung tangan menyentuh target (mis. bar). */
 function armIK(sx, sy, tx, ty, prefer) {
   const L1 = UPPER, L2 = FORE + HAND;
@@ -1297,7 +1303,7 @@ function P(id, view, A, B, opts) {
     cable: o.cable || null,
     cable2: o.cable2 || null,
     ankleCable: !!o.ankleCable,
-    fn: phase => mixPose(a, b, 0.5 - 0.5 * Math.cos(phase))
+    fn: phase => mixPose(a, b, repEase(phase))
   };
 }
 
@@ -1641,15 +1647,28 @@ function legJoints(hip, angles, footAngle, shift) {
 }
 
 function renderRig(rig, phase) {
-  const p = rig.pattern.fn(phase);
+  const pat = rig.pattern;
   const view = rig.view;
-  const hip = { x: p.hipX, y: p.hipY };
-  const t = p.torso;
+  const main = pat.fn(phase);
+
+  /* Secondary motion: sendi distal mengikuti inti tubuh dgn jeda fase (follow-through). */
+  const anchored = pat.scene === 'pullup';
+  const lagCore = anchored ? main : pat.fn(phase - 0.075);
+  const lagArm = anchored ? main : pat.fn(phase - 0.125);
+  const farLag = view === 'side' && !anchored ? pat.fn(phase - 0.16) : lagArm;
+  const lagLeg = pat.fn(phase - 0.085);
+  const live = anchored ? 0 : 1;
+  const breath = Math.sin(phase * 0.5 + 0.9) * live;
+  const sway = Math.sin(phase * 0.5 + 2.25) * live;
+
+  const hip = { x: main.hipX + 0.45 * sway, y: main.hipY - 0.3 * breath };
+  const t = lerp(main.torso, lagCore.torso, 0.62) + 0.55 * breath + 0.28 * sway;
   const up = { x: Math.sin(rad(t)), y: -Math.cos(rad(t)) };
   const shoulder = { x: hip.x + up.x * TORSO, y: hip.y + up.y * TORSO };
-  const shrug = p.shrug || 0;
+  const shrug = (main.shrug || 0) + 0.55 * breath;
   shoulder.y -= shrug;
-  const head = { x: shoulder.x + up.x * 16, y: shoulder.y + up.y * 16 + shrug * 0.45 };
+  const tHead = lerp(main.torso, lagArm.torso, 0.85) + 0.55 * breath + 0.28 * sway;
+  const head = { x: shoulder.x + Math.sin(rad(tHead)) * 16, y: shoulder.y - Math.cos(rad(tHead)) * 16 + shrug * 0.45 };
   const perp = { x: Math.cos(rad(t)), y: Math.sin(rad(t)) };
   let sL, sR, hL, hR;
   if (view === 'front') {
@@ -1663,14 +1682,21 @@ function renderRig(rig, phase) {
     hL = { x: hip.x - 2, y: hip.y + 1 };
     hR = { x: hip.x + 2, y: hip.y - 1 };
   }
-  const follow = rig.pattern.follow ? t : 0;
-  const armL = [p.armL[0] + follow, p.armL[1] + follow];
-  const armR = [p.armR[0] + follow, p.armR[1] + follow];
+  const follow = pat.follow ? t : 0;
+  const dragL = main.armL[1] - farLag.armL[1];
+  const dragR = main.armR[1] - lagArm.armR[1];
+  const armL = [main.armL[0] + follow, farLag.armL[1] + follow];
+  const armR = [main.armR[0] + follow, lagArm.armR[1] + follow];
+  const wristLife = 0.7 * Math.sin(phase * 0.5 + 2.7) * live;
+  const wristL = farLag.wristL + dragL * 0.32 + wristLife;
+  const wristR = lagArm.wristR + dragR * 0.32 - wristLife;
+  const legL = [main.legL[0], lagLeg.legL[1]];
+  const legR = [main.legR[0], lagLeg.legR[1]];
   const farShift = view === 'side' ? { x: -3, y: 2 } : null;
-  const jL = limbJoints(sL, armL, p.wristL, farShift);
-  const jR = limbJoints(sR, armR, p.wristR, null);
-  const lL = legJoints(hL, p.legL, p.footL, farShift);
-  const lR = legJoints(hR, p.legR, p.footR, null);
+  const jL = limbJoints(sL, armL, wristL, farShift);
+  const jR = limbJoints(sR, armR, wristR, null);
+  const lL = legJoints(hL, legL, lagLeg.footL, farShift);
+  const lR = legJoints(hR, legR, lagLeg.footR, null);
 
   setLine(rig.torso, hip, shoulder);
   rig.head.setAttribute('cx', head.x.toFixed(1));
@@ -1695,13 +1721,13 @@ function renderRig(rig, phase) {
 
   if (type === 'dumbbell' || type === 'dumbbellOne') {
     const hands = [];
-    if (showFar) hands.push({ g: eq.dumbbellFar, h: jL.handEnd, a: armL[1] + p.wristL });
-    hands.push({ g: eq.dumbbellNear, h: jR.handEnd, a: armR[1] + p.wristR });
+    if (showFar) hands.push({ g: eq.dumbbellFar, h: jL.handEnd, a: armL[1] + wristL + dragL * 0.3 });
+    hands.push({ g: eq.dumbbellNear, h: jR.handEnd, a: armR[1] + wristR + dragR * 0.3 });
     if (type === 'dumbbellOne') {
       const mid = { x: (jL.handEnd.x + jR.handEnd.x) / 2, y: (jL.handEnd.y + jR.handEnd.y) / 2 };
       const g = eq.dumbbellOne;
       g.style.display = '';
-      const ang = armR[1] + p.wristR + 90;
+      const ang = armR[1] + wristR + dragR * 0.3 + 90;
       const d = dir(ang, 7);
       setLine(g.line, { x: mid.x - d.x, y: mid.y - d.y }, { x: mid.x + d.x, y: mid.y + d.y });
       g.w1.setAttribute('cx', mid.x - d.x); g.w1.setAttribute('cy', mid.y - d.y);
@@ -1766,7 +1792,8 @@ function renderRig(rig, phase) {
     const g = eq.rope;
     g.style.display = '';
     const a = jL.handEnd, b = jR.handEnd;
-    g.path.setAttribute('d', `M ${a.x} ${a.y} Q 100 238 ${b.x} ${b.y}`);
+    const wx = 9 * Math.sin(phase) + 4 * Math.sin(phase * 2 + 0.7);
+    g.path.setAttribute('d', `M ${a.x} ${a.y} Q ${(100 + wx).toFixed(1)} ${(238 - 3 * Math.cos(phase)).toFixed(1)} ${b.x} ${b.y}`);
   } else if (type === 'hipBar') {
     const g = eq.hipBar;
     g.style.display = '';
